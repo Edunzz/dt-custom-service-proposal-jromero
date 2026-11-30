@@ -1,0 +1,17 @@
+{
+  "_nota": "Ejemplo de entrada para questionnaire.py build. Cliente ficticio. 'conocido' son datos que ya dio el contexto: quedan marcados (confirmar) en el cuestionario.",
+  "cliente": "Cliente Ejemplo",
+  "iniciativa": "Migración desde Zabbix",
+  "tipos_proyecto": ["migracion-herramienta", "observabilidad-negocio"],
+  "idioma": "es",
+  "nivel": "completo",
+  "conocido": {
+    "q.herramienta_origen": "Zabbix 6.0: disponibilidad y recursos de unos 300 servidores Linux y Windows, sin APM",
+    "q.stages": "prd y qa"
+  },
+  "omitir_conocidas": false,
+  "incluir": [],
+  "excluir": ["q.ia"],
+  "para": [{"nombre": "Apellido, Nombre", "email": "nombre.apellido@cliente-ejemplo.com"}],
+  "cc": [{"nombre": "Apellido2, Nombre2", "email": "nombre2.apellido2@dynatrace.com"}]
+}

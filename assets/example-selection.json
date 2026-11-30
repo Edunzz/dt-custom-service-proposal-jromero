@@ -1,0 +1,41 @@
+{
+  "_nota": "Ejemplo de selección para estimate.py. Cliente ficticio: migración desde Zabbix (300 servidores) con un flujo de negocio. Punto de partida: catalog.py tipo migracion-herramienta --seleccion.",
+  "tipo_proyecto": ["migracion-herramienta", "observabilidad-negocio"],
+  "actividades": {
+    "F1.1": 3,
+    "F1.2": 1,
+    "F1.6": 1,
+    "F1.7": 1,
+    "F1.10": 1,
+    "F3.1": 1,
+    "F3.2": 1,
+    "F3.23": 1,
+    "F3.24": 4,
+    "F3.14": 2,
+    "F3.20": 1,
+    "F3.21": 1,
+    "F3.22": 1,
+    "F10.7": 3,
+    "F10.10": 1,
+    "F5.1": 1,
+    "F5.5": 2,
+    "F6.2": 4,
+    "F6.5": 1,
+    "F7.4": 1,
+    "F8.1": 1,
+    "F8.4": 6,
+    "F8.6": 1
+  },
+  "actividades_nuevas": [
+    {"id": "N.1", "fase": "F3", "nombre": "Acompañamiento en la desinstalación del agente Zabbix por oleada",
+     "unidad": "oleada", "cantidad": 4, "o": 0.5, "m": 1, "p": 2, "consideraciones": ["bolsa-acompanamiento"]}
+  ],
+  "stages": 2,
+  "automatizacion": true,
+  "tenants": 1,
+  "factores": [],
+  "fijar_fases": {},
+  "handover_h": null,
+  "proyecto_en_curso": false,
+  "sin_handover": false
+}

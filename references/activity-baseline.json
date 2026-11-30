@@ -1,7 +1,11 @@
 {
-  "version": "1.1",
-  "actualizado": "2026-11-04",
-  "descripcion": "Línea base de estimación de Dynatrace Services: fases > tipos de actividad > actividades puntuales, con labels, stages, factores de ajuste, preguntas mínimas y proyectos de referencia. Las horas son solo de Dynatrace Services.",
+  "version": "2.0",
+  "actualizado": "2026-11-30",
+  "descripcion": "Línea base de estimación de Dynatrace Services: fases > tipos de actividad > actividades puntuales, con labels, stages, factores de ajuste y proyectos de referencia. Las horas son solo de Dynatrace Services. Las preguntas están en question-bank.json y los tipos de proyecto en project-types.json.",
+  "archivos_relacionados": {
+    "preguntas": "question-bank.json",
+    "tipos_proyecto": "project-types.json"
+  },
   "unidad": "h",
   "reglas": {
     "esfuerzo_cliente": "No suma. Se lista en la nota bajo la tabla de fases (instalaciones, stacks cloud, IdP, tagging, credenciales, ventanas de cambio).",
@@ -17,7 +21,13 @@
     "extension_custom": "0 h de Dynatrace Services: fuera de alcance, derivar a partner y registrar riesgo por falta de soporte oficial de marca.",
     "proyecto_en_curso": "Omitir la fase de entendimiento y la fase de handover; cada entregable incluye su verificación y traspaso. Estimar solo la aplicación de cambios ya definidos (ver actividad PC.1).",
     "cantidades_explicitas": "Cada entregable lleva su cantidad (2 SLO base, 4 SLO aplicados, 6 dashboards, plantillas máx. 2) y el tope se repite en 'No incluido'.",
-    "pert": "Usar PERT = (O + 4M + P) / 6 solo cuando una actividad no tenga base en este catálogo; registrar el resultado como actividad nueva con calibracion 'inicial'."
+    "pert": "Usar PERT = (O + 4M + P) / 6 solo cuando una actividad no tenga base en este catálogo; registrar el resultado como actividad nueva con calibracion 'inicial'.",
+    "tipos_proyecto": "Clasificar el pedido en uno o más tipos de project-types.json antes de elegir actividades. Las actividades típicas del tipo son un punto de partida, no una lista obligatoria.",
+    "peso_inicial_max_pct": 30,
+    "peso_inicial": "Si más del 30 % de las horas de actividades sale de valores 'inicial', avisarlo al consultor y sugerir revisar las cantidades antes de enviar.",
+    "comparacion_referencias": "Comparar con proyectos de referencia del mismo tipo; una diferencia mayor al 40 % sin una razón del contexto obliga a revisar cantidades.",
+    "sin_handover": "Capacitación pura o acompañamiento recurrente: sin fase de handover ('sin_handover': true).",
+    "bolsa_fija": "Las actividades con calibración 'fijo' usan las horas acordadas con el cliente."
   },
   "labels": {
     "tipo_actividad": {
@@ -30,7 +40,8 @@
       "documentacion": "Documento entregable (PDF) o guía.",
       "validacion": "Pruebas, verificación de datos o revisión con usuarios.",
       "transferencia": "Sesiones de handover o capacitación práctica.",
-      "coordinacion": "Planificación y seguimiento de una bolsa de acompañamiento."
+      "coordinacion": "Planificación y seguimiento de una bolsa de acompañamiento.",
+      "diagnostico": "Revisión del estado actual (tenant, monitoreo existente o consumo) que produce hallazgos."
     },
     "dominio": {
       "plataforma": "Tenant, ActiveGate, Grail, buckets.",
@@ -60,7 +71,14 @@
       "ia-asistida": "dtctl, skills Dynatrace for AI, MCP.",
       "seguridad": "Vulnerabilidades, Application Protection.",
       "costos-dps": "Consumo DPS y cost allocation.",
-      "migracion": "Migración de Classic a la plataforma actual."
+      "migracion": "Migración de Classic a la plataforma actual.",
+      "mainframe": "IBM z/OS, CICS e IMS.",
+      "red": "Dispositivos de red, SNMP y flujos de red.",
+      "metricas-custom": "Métricas propias por API, StatsD o Prometheus.",
+      "genai-observabilidad": "Aplicaciones de IA generativa y LLM: trazas, tokens, costo y calidad.",
+      "devops-releases": "Validación de releases, Site Reliability Guardian y CI/CD.",
+      "capacitacion": "Capacitación, habilitación y office hours.",
+      "gestion-proyecto": "Planificación, seguimiento e informes del servicio."
     },
     "consideracion": {
       "replicable-por-stage": "Se repite por cada stage adicional (dev/qa/prd); aplica el factor de stages.",
@@ -75,7 +93,8 @@
     "calibracion": {
       "calibrado": "Valor validado por el usuario en una propuesta real (ver proyectos_referencia).",
       "metodo-previo": "Ratio del método de estimación anterior de la skill; vigente hasta recalibrar.",
-      "inicial": "Valor de partida sin validar; avisar al usuario cuando pese en el total."
+      "inicial": "Valor de partida sin validar; avisar al usuario cuando pese en el total.",
+      "fijo": "Horas acordadas con el cliente (bolsa); se toman tal cual y no se calibran."
     },
     "entregable": {
       "documento-pdf": "Documento PDF.",
@@ -85,7 +104,8 @@
       "dashboard": "Dashboard.",
       "notebook": "Notebook.",
       "workflow": "Workflow.",
-      "sesion": "Sesión de trabajo o transferencia."
+      "sesion": "Sesión de trabajo o transferencia.",
+      "informe": "Informe de assessment o informe periódico."
     }
   },
   "stages_ambiente": {
@@ -222,6 +242,30 @@
               "datos_requeridos": [
                 "q.versiones"
               ]
+            },
+            {
+              "id": "F1.10",
+              "nombre": "Taller de casos de uso y objetivos de observabilidad con negocio y TI",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "sesión",
+              "horas_base": 2.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.casos_uso",
+                "q.objetivo"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 3
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         },
@@ -336,6 +380,241 @@
               "entregable": "documento-pdf"
             }
           ]
+        },
+        {
+          "tipo": "diagnostico",
+          "actividades": [
+            {
+              "id": "F1.11",
+              "nombre": "Revisión del estado actual del tenant con dtctl (configuraciones, cobertura, versiones y consumo)",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 3.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.estado_dynatrace"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "coordinacion",
+          "actividades": [
+            {
+              "id": "F1.12",
+              "nombre": "Plan de proyecto con cronograma, hitos y responsables (servicios de más de 80 h o con varios frentes)",
+              "dominio": [
+                "gestion-proyecto"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 2.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.plazo",
+                "q.stakeholders"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 3
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "orden": 1.5,
+      "nombre": "Assessment y optimización",
+      "obligatoria": false,
+      "entregable_fase": "Informe de assessment con hallazgos priorizados y hoja de ruta (PDF)",
+      "tipos_actividad": [
+        {
+          "tipo": "diagnostico",
+          "actividades": [
+            {
+              "id": "F11.1",
+              "nombre": "Health check del tenant: cobertura, versiones de OneAgent y ActiveGate, configuración y buenas prácticas",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "tenant",
+              "horas_base": 6.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.estado_dynatrace",
+                "q.assessment_alcance"
+              ],
+              "pert": {
+                "o": 4,
+                "m": 6,
+                "p": 10
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F11.2",
+              "nombre": "Análisis de consumo DPS y oportunidades de optimización (logs, métricas, trazas y retención)",
+              "dominio": [
+                "costos-dps"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "tenant",
+              "horas_base": 5.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.dps"
+              ],
+              "pert": {
+                "o": 3,
+                "m": 5,
+                "p": 8
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F11.3",
+              "nombre": "Revisión de alertamiento y ruido (problemas, detectores y notificaciones)",
+              "dominio": [
+                "alertamiento"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 4.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.dolores"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 4,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F11.4",
+              "nombre": "Revisión de accesos y seguridad de la plataforma (grupos, políticas, tokens y enmascarado)",
+              "dominio": [
+                "acceso-iam",
+                "seguridad"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 3.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.assessment_alcance"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F11.5",
+              "nombre": "Evaluación de madurez de observabilidad y hoja de ruta por etapas",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 5.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.assessment_alcance",
+                "q.casos_uso"
+              ],
+              "pert": {
+                "o": 3,
+                "m": 5,
+                "p": 8
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "documentacion",
+          "actividades": [
+            {
+              "id": "F11.6",
+              "nombre": "Informe de assessment (PDF) con hallazgos priorizados y recomendaciones",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "incluye-revision"
+              ],
+              "unidad": "documento",
+              "horas_base": 4.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.assessment_alcance"
+              ],
+              "pert": {
+                "o": 3,
+                "m": 4,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "transferencia",
+          "actividades": [
+            {
+              "id": "F11.7",
+              "nombre": "Presentación de resultados a la gerencia",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "sesión",
+              "horas_base": 1.5,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.stakeholders"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 1.5,
+                "p": 2
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
         }
       ]
     },
@@ -404,6 +683,31 @@
               "datos_requeridos": [
                 "q.cloud"
               ]
+            },
+            {
+              "id": "F2.12",
+              "nombre": "Private location sintética en ActiveGate",
+              "dominio": [
+                "sinteticos",
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "ubicación",
+              "horas_base": 1.7,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.sinteticos"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 1.5,
+                "p": 3
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         },
@@ -509,6 +813,50 @@
               "horas_base": 0.5,
               "cantidad_ref": 0,
               "calibracion": "inicial"
+            },
+            {
+              "id": "F2.13",
+              "nombre": "Reglas de enmascarado de datos sensibles (OneAgent, RUM u OpenPipeline)",
+              "dominio": [
+                "seguridad",
+                "datos-openpipeline"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.retencion"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F2.14",
+              "nombre": "Tokens, clientes OAuth y cuentas de servicio para integraciones y automatización",
+              "dominio": [
+                "acceso-iam"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 1.1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.iac",
+                "q.itsm"
+              ],
+              "pert": {
+                "o": 0.5,
+                "m": 1,
+                "p": 2
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         },
@@ -916,6 +1264,251 @@
               "cantidad_ref": 0,
               "calibracion": "inicial",
               "notas": "PERT agregado en la propuesta Cencosud migración Checkmk (2026-11-04)."
+            },
+            {
+              "id": "F3.26",
+              "nombre": "Instrumentación de Azure App Service, Functions o AKS",
+              "dominio": [
+                "cloud-azure",
+                "serverless"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "replicable-por-stage"
+              ],
+              "unidad": "aplicación",
+              "horas_base": 3.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.cloud",
+                "q.componentes"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.27",
+              "nombre": "Instrumentación de servicios gestionados GCP (Cloud Run, GKE)",
+              "dominio": [
+                "cloud-gcp",
+                "serverless"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "replicable-por-stage"
+              ],
+              "unidad": "servicio",
+              "horas_base": 3.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.cloud",
+                "q.componentes"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.28",
+              "nombre": "Monitoreo de mainframe IBM z/OS (zRemote y módulo CICS o IMS)",
+              "dominio": [
+                "mainframe"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "LPAR",
+              "horas_base": 10.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.mainframe"
+              ],
+              "pert": {
+                "o": 6,
+                "m": 10,
+                "p": 16
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.29",
+              "nombre": "Dispositivos de red por SNMP con extensión oficial, por familia o modelo",
+              "dominio": [
+                "red",
+                "extensiones"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "familia de dispositivos",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.red"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.30",
+              "nombre": "Session Replay con enmascarado y consentimiento",
+              "dominio": [
+                "rum"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "aplicación web",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.replay"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.31",
+              "nombre": "Monitor sintético de API multi-paso con autenticación",
+              "dominio": [
+                "sinteticos"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "monitor",
+              "horas_base": 1.1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.sinteticos"
+              ],
+              "pert": {
+                "o": 0.5,
+                "m": 1,
+                "p": 2
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.32",
+              "nombre": "Procesamiento avanzado de logs en OpenPipeline (parseo, atributos y métricas derivadas)",
+              "dominio": [
+                "logs",
+                "datos-openpipeline"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "pipeline",
+              "horas_base": 3.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.logs"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.33",
+              "nombre": "Instrumentación de aplicación GenAI o LLM con OpenTelemetry (trazas, tokens y costo)",
+              "dominio": [
+                "genai-observabilidad",
+                "apm-servicios"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "aplicación",
+              "horas_base": 5.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.genai"
+              ],
+              "pert": {
+                "o": 3,
+                "m": 5,
+                "p": 8
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.34",
+              "nombre": "Ingesta de métricas propias (Prometheus, StatsD o API)",
+              "dominio": [
+                "metricas-custom"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "fuente",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.metricas_custom"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F3.35",
+              "nombre": "Captura de business events desde OneAgent (payload o request), por regla",
+              "dominio": [
+                "negocio-bizevents"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "regla",
+              "horas_base": 2.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.negocio"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 3
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         },
@@ -957,6 +1550,307 @@
               "cantidad_ref": 2,
               "calibracion": "calibrado",
               "entregable": "documento-pdf"
+            }
+          ]
+        },
+        {
+          "tipo": "configuracion",
+          "actividades": [
+            {
+              "id": "F3.36",
+              "nombre": "Request attributes y reglas de detección de servicios",
+              "dominio": [
+                "apm-servicios"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.tecnologias"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "orden": 3.5,
+      "nombre": "Migración de configuraciones y contenido",
+      "obligatoria": false,
+      "entregable_fase": "Configuraciones y contenido migrados, con matriz de paridad",
+      "notas": "Para migraciones Classic a la plataforma actual, Managed a SaaS o desde otra herramienta. Los dashboards Classic se estiman con F6.4.",
+      "tipos_actividad": [
+        {
+          "tipo": "diagnostico",
+          "actividades": [
+            {
+              "id": "F10.1",
+              "nombre": "Inventario de configuraciones Classic y plan de migración con las herramientas oficiales",
+              "dominio": [
+                "migracion"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 4.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.inventario_migracion",
+                "q.estado_dynatrace"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 4,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "configuracion",
+          "actividades": [
+            {
+              "id": "F10.2",
+              "nombre": "Management zones a segmentos y políticas",
+              "dominio": [
+                "migracion",
+                "acceso-iam"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "bloque de 10 management zones",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.inventario_migracion"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F10.3",
+              "nombre": "Alerting profiles y problem notifications a workflows",
+              "dominio": [
+                "migracion",
+                "workflows",
+                "alertamiento"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "bloque de 5 perfiles",
+              "horas_base": 3.1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.inventario_migracion",
+                "q.notificacion"
+              ],
+              "pert": {
+                "o": 1.5,
+                "m": 3,
+                "p": 5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F10.4",
+              "nombre": "Reglas de procesamiento de logs Classic a OpenPipeline",
+              "dominio": [
+                "migracion",
+                "logs",
+                "datos-openpipeline"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "bloque de 10 reglas",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.inventario_migracion"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F10.5",
+              "nombre": "Eventos de métricas y alertas custom a anomaly detectors",
+              "dominio": [
+                "migracion",
+                "alertamiento"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "bloque de 10 alertas",
+              "horas_base": 2.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.inventario_migracion"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 3
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F10.6",
+              "nombre": "Migración Managed a SaaS: exportación e importación de configuraciones con Monaco y ajustes",
+              "dominio": [
+                "migracion",
+                "iac"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "entorno Managed",
+              "horas_base": 14.7,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.managed"
+              ],
+              "pert": {
+                "o": 8,
+                "m": 14,
+                "p": 24
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F10.7",
+              "nombre": "Traducción de alertas, umbrales o checks de otra herramienta a Dynatrace",
+              "dominio": [
+                "migracion",
+                "alertamiento"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "bloque de 20 reglas",
+              "horas_base": 3.1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.herramienta_origen",
+                "q.inventario_migracion"
+              ],
+              "pert": {
+                "o": 1.5,
+                "m": 3,
+                "p": 5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F10.8",
+              "nombre": "Rediseño de dashboards de otra herramienta (Grafana, Kibana u otra)",
+              "dominio": [
+                "migracion",
+                "dashboards"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "dashboard",
+              "horas_base": 2.1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.inventario_migracion"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 3.5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "acompanamiento",
+          "actividades": [
+            {
+              "id": "F10.9",
+              "nombre": "Reapuntado de OneAgent y ActiveGate al nuevo tenant, por oleada",
+              "dominio": [
+                "migracion",
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "bolsa-acompanamiento",
+                "depende-de-terceros"
+              ],
+              "unidad": "oleada",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.oleadas"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "validacion",
+          "actividades": [
+            {
+              "id": "F10.10",
+              "nombre": "Validación de paridad y cierre de la migración (comparativa antes y después)",
+              "dominio": [
+                "migracion"
+              ],
+              "consideraciones": [
+                "incluye-revision"
+              ],
+              "unidad": "proyecto",
+              "horas_base": 3.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.paridad"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         }
@@ -1035,6 +1929,29 @@
               "datos_requeridos": [
                 "q.iac"
               ]
+            },
+            {
+              "id": "F4.6",
+              "nombre": "Exportación de configuraciones existentes como código con Monaco (línea base versionada)",
+              "dominio": [
+                "iac",
+                "migracion"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 5.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.iac",
+                "q.estado_dynatrace"
+              ],
+              "pert": {
+                "o": 3,
+                "m": 5,
+                "p": 8
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         },
@@ -1132,6 +2049,32 @@
               "cantidad_ref": 0,
               "calibracion": "inicial",
               "notas": "Claro (2026-10-27): 6 SLO con 6 alertas quedaron en 12 h (estimado 18 h); el usuario las considera parte de la construcción del SLO."
+            },
+            {
+              "id": "F5.5",
+              "nombre": "SLO de negocio sobre business events",
+              "dominio": [
+                "slo",
+                "negocio-bizevents"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "SLO",
+              "horas_base": 2.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.negocio",
+                "q.slo"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 3
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         }
@@ -1212,6 +2155,30 @@
               "horas_base": 1,
               "cantidad_ref": 0,
               "calibracion": "inicial"
+            },
+            {
+              "id": "F6.6",
+              "nombre": "Dashboard de consumo DPS y cost allocation por centro de costo",
+              "dominio": [
+                "dashboards",
+                "costos-dps"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "dashboard",
+              "horas_base": 2.6,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.dps"
+              ],
+              "pert": {
+                "o": 1.5,
+                "m": 2.5,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         },
@@ -1407,6 +2374,56 @@
               "horas_base": 2,
               "cantidad_ref": 0,
               "calibracion": "metodo-previo"
+            },
+            {
+              "id": "F8.7",
+              "nombre": "Site Reliability Guardian con objetivos y validación de releases desde CI/CD",
+              "dominio": [
+                "devops-releases",
+                "slo"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "guardian",
+              "horas_base": 3.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.cicd"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F8.8",
+              "nombre": "Workflow de remediación automática (acción sobre infraestructura o runbook)",
+              "dominio": [
+                "workflows",
+                "alertamiento"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "workflow",
+              "horas_base": 8.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.remediacion"
+              ],
+              "pert": {
+                "o": 4,
+                "m": 8,
+                "p": 14
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         },
@@ -1424,6 +2441,355 @@
               "horas_base": 1,
               "cantidad_ref": 1,
               "calibracion": "calibrado"
+            }
+          ]
+        },
+        {
+          "tipo": "configuracion",
+          "actividades": [
+            {
+              "id": "F8.9",
+              "nombre": "Ajuste de detección de anomalías y reducción de ruido de alertas",
+              "dominio": [
+                "alertamiento"
+              ],
+              "consideraciones": [
+                "requiere-datos-validados"
+              ],
+              "unidad": "proyecto",
+              "horas_base": 5.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.dolores",
+                "q.alertas"
+              ],
+              "pert": {
+                "o": 3,
+                "m": 5,
+                "p": 8
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "orden": 8.5,
+      "nombre": "Seguridad de aplicaciones",
+      "obligatoria": false,
+      "entregable_fase": "Capacidades de seguridad habilitadas, reglas de priorización y vista de seguimiento",
+      "tipos_actividad": [
+        {
+          "tipo": "configuracion",
+          "actividades": [
+            {
+              "id": "F12.1",
+              "nombre": "Runtime Vulnerability Analytics: habilitación y revisión inicial de vulnerabilidades",
+              "dominio": [
+                "seguridad"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "tenant",
+              "horas_base": 3.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.seguridad"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F12.2",
+              "nombre": "Runtime Application Protection en modo monitoreo y paso a bloqueo, por tecnología",
+              "dominio": [
+                "seguridad"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "tecnología",
+              "horas_base": 3.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.seguridad",
+                "q.tecnologias"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F12.3",
+              "nombre": "Security Posture Management en clústeres Kubernetes",
+              "dominio": [
+                "seguridad",
+                "kubernetes"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "replicable-por-stage"
+              ],
+              "unidad": "clúster",
+              "horas_base": 3.1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.seguridad",
+                "q.k8s"
+              ],
+              "pert": {
+                "o": 1.5,
+                "m": 3,
+                "p": 5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F12.4",
+              "nombre": "Priorización y gestión de vulnerabilidades (silenciamiento, responsables y notificación)",
+              "dominio": [
+                "seguridad",
+                "workflows"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 3.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.seguridad_procesos"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "acompanamiento",
+          "actividades": [
+            {
+              "id": "F12.5",
+              "nombre": "Ingesta de hallazgos de seguridad de terceros",
+              "dominio": [
+                "seguridad",
+                "datos-openpipeline"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "fuente",
+              "horas_base": 4.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.seguridad_procesos"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 4,
+                "p": 8
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "orden": 97,
+      "nombre": "Acompañamiento recurrente",
+      "obligatoria": false,
+      "entregable_fase": "Backlog atendido e informe mensual",
+      "notas": "Bolsa mensual. Se usa con 'sin_handover': true; la cantidad es meses u horas acordadas.",
+      "tipos_actividad": [
+        {
+          "tipo": "coordinacion",
+          "actividades": [
+            {
+              "id": "F14.1",
+              "nombre": "Seguimiento quincenal y priorización del backlog",
+              "dominio": [
+                "gestion-proyecto"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "mes",
+              "horas_base": 4.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.recurrente"
+              ],
+              "pert": {
+                "o": 3,
+                "m": 4,
+                "p": 6
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "acompanamiento",
+          "actividades": [
+            {
+              "id": "F14.2",
+              "nombre": "Bolsa de horas para requerimientos bajo demanda (configuraciones, dashboards, alertas y análisis)",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "bolsa-acompanamiento"
+              ],
+              "unidad": "hora",
+              "horas_base": 1,
+              "cantidad_ref": 0,
+              "calibracion": "fijo",
+              "datos_requeridos": [
+                "q.recurrente",
+                "q.backlog"
+              ],
+              "notas": "La cantidad son las horas acordadas con el cliente (horas por mes × meses)."
+            }
+          ]
+        },
+        {
+          "tipo": "documentacion",
+          "actividades": [
+            {
+              "id": "F14.3",
+              "nombre": "Informe mensual de avances y recomendaciones",
+              "dominio": [
+                "gestion-proyecto"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "mes",
+              "horas_base": 2.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.recurrente"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 2,
+                "p": 3
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "orden": 98,
+      "nombre": "Capacitación y habilitación",
+      "obligatoria": false,
+      "entregable_fase": "Sesiones de capacitación y guía de apoyo",
+      "tipos_actividad": [
+        {
+          "tipo": "transferencia",
+          "actividades": [
+            {
+              "id": "F13.1",
+              "nombre": "Sesión de capacitación práctica por audiencia (hasta 2 h, incluye preparación)",
+              "dominio": [
+                "capacitacion"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "sesión",
+              "horas_base": 3.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.capacitacion"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 4
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            },
+            {
+              "id": "F13.3",
+              "nombre": "Office hours: sesión de dudas posterior a la implementación (1 h)",
+              "dominio": [
+                "capacitacion"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "sesión",
+              "horas_base": 1.1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.capacitacion"
+              ],
+              "pert": {
+                "o": 1,
+                "m": 1,
+                "p": 1.5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
+            }
+          ]
+        },
+        {
+          "tipo": "documentacion",
+          "actividades": [
+            {
+              "id": "F13.2",
+              "nombre": "Guía rápida adaptada al entorno del cliente",
+              "dominio": [
+                "capacitacion"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "incluye-revision"
+              ],
+              "unidad": "guía",
+              "horas_base": 3.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.capacitacion"
+              ],
+              "pert": {
+                "o": 2,
+                "m": 3,
+                "p": 5
+              },
+              "notas": "PERT inicial agregado en la línea base 2.0 (2026-11-30). Calibrar con la primera propuesta real."
             }
           ]
         }
@@ -1492,137 +2858,12 @@
       "unidad": "tarea",
       "horas_base": 6.5,
       "calibracion": "calibrado",
-      "referencia": "sunat-2026-10"
+      "referencia": "sunat-2026-10",
+      "datos_requeridos": [
+        "q.tareas_definidas"
+      ]
     }
   ],
-  "preguntas_minimas": {
-    "regla": "Preguntar solo lo que falta y cambia horas. Máximo 8, una línea cada una, sin explicación. Orden: prioridad 1 primero.",
-    "catalogo": [
-      {
-        "id": "q.apps",
-        "prioridad": 1,
-        "pregunta": "¿Cuántas aplicaciones se implementan en este servicio y de qué tipo?",
-        "afecta": [
-          "F1.1",
-          "F3.*"
-        ]
-      },
-      {
-        "id": "q.componentes",
-        "prioridad": 1,
-        "pregunta": "Por aplicación, ¿qué componentes y cuántos (hosts, funciones, clústeres, bases de datos, SAP)?",
-        "afecta": [
-          "F1.4",
-          "F2.1",
-          "F3.*"
-        ]
-      },
-      {
-        "id": "q.stages",
-        "prioridad": 1,
-        "pregunta": "¿Qué stages entran en el alcance (dev, qa, prd)?",
-        "afecta": [
-          "stages_ambiente"
-        ]
-      },
-      {
-        "id": "q.entregables",
-        "prioridad": 1,
-        "pregunta": "¿Cuántos dashboards, SLO, notebooks y workflows esperan?",
-        "afecta": [
-          "F5.*",
-          "F6.*",
-          "F7.*",
-          "F8.*"
-        ]
-      },
-      {
-        "id": "q.tenant",
-        "prioridad": 2,
-        "pregunta": "¿Un solo tenant para todos los stages o uno por stage?",
-        "afecta": [
-          "stages_ambiente.tenant_adicional",
-          "F1.5"
-        ]
-      },
-      {
-        "id": "q.versiones",
-        "prioridad": 2,
-        "pregunta": "¿Qué versiones de SO, runtime y base de datos tienen los componentes legacy?",
-        "afecta": [
-          "F1.2",
-          "F3.4",
-          "F3.8",
-          "FA.legacy"
-        ]
-      },
-      {
-        "id": "q.cloud",
-        "prioridad": 2,
-        "pregunta": "¿Cuántas cuentas o suscripciones cloud se conectan?",
-        "afecta": [
-          "F2.2",
-          "F2.3"
-        ]
-      },
-      {
-        "id": "q.idp",
-        "prioridad": 2,
-        "pregunta": "¿Qué IdP se usa para SAML y se requiere SCIM?",
-        "afecta": [
-          "F2.4",
-          "F2.5"
-        ]
-      },
-      {
-        "id": "q.organizacion",
-        "prioridad": 3,
-        "pregunta": "¿Cómo se segmenta el acceso (empresas, aplicaciones, equipos)?",
-        "afecta": [
-          "F1.3",
-          "F1.5",
-          "F2.6",
-          "FA.multiempresa"
-        ]
-      },
-      {
-        "id": "q.notificacion",
-        "prioridad": 3,
-        "pregunta": "¿Las notificaciones van solo por correo o también a ITSM o chat?",
-        "afecta": [
-          "F8.1",
-          "F8.3"
-        ]
-      },
-      {
-        "id": "q.iac",
-        "prioridad": 3,
-        "pregunta": "¿Usan Terraform o Monaco y se integra a un pipeline CI/CD?",
-        "afecta": [
-          "F4.1",
-          "F4.2",
-          "F4.4"
-        ]
-      },
-      {
-        "id": "q.negocio",
-        "prioridad": 3,
-        "pregunta": "¿Qué KPIs de negocio y fuentes de datos alimentan los dashboards de negocio?",
-        "afecta": [
-          "F3.20",
-          "F6.3"
-        ]
-      },
-      {
-        "id": "q.ia",
-        "prioridad": 4,
-        "pregunta": "¿La política del cliente permite usar asistentes de IA con datos de observabilidad?",
-        "afecta": [
-          "F7.3"
-        ]
-      }
-    ]
-  },
   "proyectos_referencia": [
     {
       "id": "gloria-2026-10",
@@ -1641,7 +2882,8 @@
         "F9": 8
       },
       "total_h": 140,
-      "notas": "El usuario bajó una primera estimación PERT de 223,5 h a 140 h. Handover: floor(7 % × 132) = 9 h, fijado en 8 h para cerrar en 140."
+      "notas": "El usuario bajó una primera estimación PERT de 223,5 h a 140 h. Handover: floor(7 % × 132) = 9 h, fijado en 8 h para cerrar en 140.",
+      "tipo_proyecto": "implementacion-greenfield"
     },
     {
       "id": "sunat-2026-10",
@@ -1652,7 +2894,8 @@
         "PC": 33.5
       },
       "total_h": 33.5,
-      "notas": "5 tareas de aplicación. El usuario consideró 96 h 'muy alto'; 33,5 h fue el recálculo aceptado."
+      "notas": "5 tareas de aplicación. El usuario consideró 96 h 'muy alto'; 33,5 h fue el recálculo aceptado.",
+      "tipo_proyecto": "proyecto-en-curso"
     },
     {
       "id": "claro-aprov-fijo-2026-10",
@@ -1668,7 +2911,8 @@
         "F9": 4
       },
       "total_h": 50,
-      "notas": "Estimación inicial 75 h (F1 6, F3 35, F5 18, F6 4, F7 8, F9 4). El usuario bajó F1 a 2, F3 (fuentes de datos y business events) a 20 y F5 (6 SLO + 6 alertas) a 12, y fijó el handover en 4 h. F7 incluye 1 vista de Business Flow (F7.4) y 1 notebook. Sin recalibrar horas_base: con un solo dato no se puede repartir la baja entre F3.14, F3.20 y F5.4."
+      "notas": "Estimación inicial 75 h (F1 6, F3 35, F5 18, F6 4, F7 8, F9 4). El usuario bajó F1 a 2, F3 (fuentes de datos y business events) a 20 y F5 (6 SLO + 6 alertas) a 12, y fijó el handover en 4 h. F7 incluye 1 vista de Business Flow (F7.4) y 1 notebook. Sin recalibrar horas_base: con un solo dato no se puede repartir la baja entre F3.14, F3.20 y F5.4.",
+      "tipo_proyecto": "observabilidad-negocio"
     },
     {
       "id": "cencosud-checkmk-2026-11",
@@ -1683,7 +2927,8 @@
         "F9": 10
       },
       "total_h": 160,
-      "notas": "El estimador dio 157 h (F1 21, F3 88, F6 13, F8 25, F9 10). El usuario pidió redondear a 160 h: F1 sube a 22 h (revisión más profunda de paridad) y F3 a 92 h (margen para hosts no soportados). Sin recalibrar: valores PERT iniciales en F1.7-F1.9 y F3.23-F3.25."
+      "notas": "El estimador dio 157 h (F1 21, F3 88, F6 13, F8 25, F9 10). El usuario pidió redondear a 160 h: F1 sube a 22 h (revisión más profunda de paridad) y F3 a 92 h (margen para hosts no soportados). Sin recalibrar: valores PERT iniciales en F1.7-F1.9 y F3.23-F3.25.",
+      "tipo_proyecto": "migracion-herramienta"
     }
   ]
 }

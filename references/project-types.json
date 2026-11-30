@@ -1,0 +1,1098 @@
+{
+  "version": "1.0",
+  "actualizado": "2026-11-30",
+  "descripcion": "Tipos de proyecto de Dynatrace Services. Cada tipo da las fases y actividades típicas (punto de partida), las preguntas clave (prioridad 1 en el cuestionario), los bloques del cuestionario, riesgos y exclusiones típicas y los proyectos de referencia. Un pedido puede combinar tipos.",
+  "tipos": [
+    {
+      "id": "implementacion-greenfield",
+      "nombre": "Implementación inicial",
+      "nombre_en": "Initial implementation",
+      "descripcion": "Primer despliegue de Dynatrace o tenant nuevo: arquitectura, configuración inicial, primeras aplicaciones, SLO, dashboards, workflows y handover.",
+      "senales": [
+        "tenant nuevo",
+        "implementación",
+        "onboarding",
+        "greenfield",
+        "primeras aplicaciones",
+        "centro de monitoreo"
+      ],
+      "fases": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F1.2",
+        "F1.3",
+        "F1.4",
+        "F1.5",
+        "F1.6",
+        "F2.1",
+        "F2.2",
+        "F2.4",
+        "F2.6",
+        "F2.7",
+        "F2.8",
+        "F2.9",
+        "F2.11",
+        "F3.1",
+        "F3.2",
+        "F3.3",
+        "F3.7",
+        "F3.21",
+        "F3.22",
+        "F5.1",
+        "F5.2",
+        "F5.3",
+        "F6.1",
+        "F6.2",
+        "F6.5",
+        "F7.1",
+        "F8.1",
+        "F8.6"
+      ],
+      "preguntas_clave": [
+        "q.apps",
+        "q.componentes",
+        "q.stages",
+        "q.entregables",
+        "q.tenant",
+        "q.idp"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.integraciones",
+        "B.datos",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Versiones de SO, runtime o base de datos cerca o fuera de soporte.",
+        "Disponibilidad del equipo del cliente para ejecutar instalaciones.",
+        "Dependencia del IdP o de la red para SSO y ActiveGate."
+      ],
+      "no_incluido_tipico": [
+        "Instalación directa de agentes por Dynatrace Services; el cliente ejecuta con acompañamiento.",
+        "Aplicaciones adicionales a las del alcance.",
+        "Extensiones custom; se derivan a partner."
+      ],
+      "referencias": [
+        "gloria-2026-10"
+      ]
+    },
+    {
+      "id": "expansion-aplicaciones",
+      "nombre": "Expansión a nuevas aplicaciones",
+      "nombre_en": "Expansion to new applications",
+      "descripcion": "Incorporar nuevas aplicaciones, equipos o tecnologías a un tenant que ya funciona. La fase 2 solo entra si cambian accesos o segmentación.",
+      "senales": [
+        "nuevas aplicaciones",
+        "ampliar cobertura",
+        "onboarding de equipos",
+        "expansión"
+      ],
+      "fases": [
+        "F1",
+        "F3",
+        "F5",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F1.2",
+        "F1.11",
+        "F3.1",
+        "F3.2",
+        "F3.3",
+        "F3.7",
+        "F3.21",
+        "F3.22",
+        "F5.3",
+        "F6.2",
+        "F6.5",
+        "F8.1"
+      ],
+      "preguntas_clave": [
+        "q.apps",
+        "q.componentes",
+        "q.estado_dynatrace",
+        "q.entregables"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.datos",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Configuraciones existentes que no siguen una nomenclatura común.",
+        "Versiones fuera de soporte."
+      ],
+      "no_incluido_tipico": [
+        "Instalación directa de agentes por Dynatrace Services; el cliente ejecuta con acompañamiento.",
+        "Rediseño de la configuración existente del tenant.",
+        "Extensiones custom; se derivan a partner."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "proyecto-en-curso",
+      "nombre": "Proyecto en curso",
+      "nombre_en": "Ongoing project",
+      "descripcion": "Aplicar cambios o hallazgos ya definidos en un servicio en ejecución. Sin fase 1 ni handover; cada tarea incluye verificación y traspaso.",
+      "senales": [
+        "aplicar cambios",
+        "hallazgos",
+        "tareas pendientes",
+        "proyecto en curso"
+      ],
+      "fases": [
+        "PC"
+      ],
+      "actividades_tipicas": [
+        "PC.1"
+      ],
+      "preguntas_clave": [
+        "q.tareas_definidas"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {
+        "proyecto_en_curso": true
+      },
+      "riesgos_tipicos": [
+        "Cambios que requieren ventanas formales.",
+        "Tareas sin definición cerrada."
+      ],
+      "no_incluido_tipico": [
+        "Diagnósticos o reportes ya entregados.",
+        "Tareas nuevas fuera de la lista acordada."
+      ],
+      "referencias": [
+        "sunat-2026-10"
+      ]
+    },
+    {
+      "id": "observabilidad-negocio",
+      "nombre": "Observabilidad de negocio",
+      "nombre_en": "Business observability",
+      "descripcion": "Business events, business flows, SLO y dashboards de negocio sobre procesos end-to-end.",
+      "senales": [
+        "business events",
+        "bizevents",
+        "KPI de negocio",
+        "business flow",
+        "journey",
+        "proceso end-to-end"
+      ],
+      "fases": [
+        "F1",
+        "F3",
+        "F5",
+        "F6",
+        "F7",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F1.10",
+        "F3.14",
+        "F3.20",
+        "F3.35",
+        "F5.1",
+        "F5.4",
+        "F5.5",
+        "F6.3",
+        "F6.5",
+        "F7.1",
+        "F7.4"
+      ],
+      "preguntas_clave": [
+        "q.negocio",
+        "q.logs"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.datos",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Datos de negocio que no llegan o no están validados.",
+        "Aplicaciones que no se pueden instrumentar."
+      ],
+      "no_incluido_tipico": [
+        "Cambios en las aplicaciones para emitir eventos.",
+        "KPIs adicionales a los acordados."
+      ],
+      "referencias": [
+        "claro-aprov-fijo-2026-10"
+      ]
+    },
+    {
+      "id": "migracion-herramienta",
+      "nombre": "Migración desde otra herramienta",
+      "nombre_en": "Migration from another tool",
+      "descripcion": "Reemplazo de otra herramienta de monitoreo (Checkmk, Zabbix, AppDynamics, New Relic, Datadog, Splunk, Elastic) con inventario, paridad, pilotos y despliegue por oleadas.",
+      "senales": [
+        "migración",
+        "reemplazo",
+        "Checkmk",
+        "Zabbix",
+        "AppDynamics",
+        "New Relic",
+        "Datadog",
+        "Splunk",
+        "Elastic",
+        "Kibana"
+      ],
+      "fases": [
+        "F1",
+        "F3",
+        "F10",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F1.7",
+        "F1.8",
+        "F1.9",
+        "F3.23",
+        "F3.24",
+        "F3.25",
+        "F3.29",
+        "F10.7",
+        "F10.8",
+        "F10.10",
+        "F6.2",
+        "F8.4"
+      ],
+      "preguntas_clave": [
+        "q.herramienta_origen",
+        "q.inventario_migracion",
+        "q.oleadas",
+        "q.componentes"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.migracion",
+        "B.datos",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Funciones de la herramienta actual sin equivalente directo.",
+        "Hosts o SO no soportados.",
+        "Ventanas de corte y doble corrida más largas de lo previsto."
+      ],
+      "no_incluido_tipico": [
+        "Apagado de la herramienta actual.",
+        "Despliegue masivo ejecutado por Dynatrace Services.",
+        "Extensiones custom; se derivan a partner."
+      ],
+      "referencias": [
+        "cencosud-checkmk-2026-11"
+      ]
+    },
+    {
+      "id": "migracion-classic",
+      "nombre": "Migración Classic a la plataforma actual",
+      "nombre_en": "Classic to latest platform migration",
+      "descripcion": "Migrar configuraciones y contenido Classic: management zones a segmentos y políticas, alerting profiles a workflows, dashboards, reglas de logs y eventos de métricas.",
+      "senales": [
+        "Classic",
+        "Gen3",
+        "management zones",
+        "alerting profiles",
+        "migración de dashboards",
+        "plataforma actual"
+      ],
+      "fases": [
+        "F1",
+        "F10",
+        "F6",
+        "F8",
+        "F13",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.11",
+        "F10.1",
+        "F10.2",
+        "F10.3",
+        "F10.4",
+        "F10.5",
+        "F6.4",
+        "F10.10",
+        "F13.1"
+      ],
+      "preguntas_clave": [
+        "q.inventario_migracion",
+        "q.estado_dynatrace"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.migracion",
+        "B.ambientes",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Configuraciones Classic sin equivalente directo.",
+        "Usuarios que dependen de vistas Classic."
+      ],
+      "no_incluido_tipico": [
+        "Rediseño funcional de dashboards o alertas.",
+        "Configuraciones fuera del inventario acordado."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "migracion-managed-saas",
+      "nombre": "Migración Managed a SaaS",
+      "nombre_en": "Managed to SaaS migration",
+      "descripcion": "Mover entornos Dynatrace Managed a SaaS: configuraciones como código, accesos, reapuntado de agentes por oleadas y validación.",
+      "senales": [
+        "Managed",
+        "SaaS",
+        "migración de cluster",
+        "on-premise a SaaS"
+      ],
+      "fases": [
+        "F1",
+        "F2",
+        "F10",
+        "F4",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.11",
+        "F1.12",
+        "F2.4",
+        "F2.6",
+        "F4.6",
+        "F10.6",
+        "F10.9",
+        "F10.10"
+      ],
+      "preguntas_clave": [
+        "q.managed",
+        "q.oleadas",
+        "q.idp"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.migracion",
+        "B.ambientes",
+        "B.integraciones",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Requisitos de residencia de datos.",
+        "Conectividad de los agentes hacia SaaS.",
+        "Historial de datos que no se migra."
+      ],
+      "no_incluido_tipico": [
+        "Migración de datos históricos.",
+        "Reapuntado ejecutado por Dynatrace Services."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "kubernetes-cloud-native",
+      "nombre": "Kubernetes y cloud native",
+      "nombre_en": "Kubernetes and cloud native",
+      "descripcion": "Monitoreo de clústeres Kubernetes u OpenShift con Dynatrace Operator, workloads, logs y métricas.",
+      "senales": [
+        "Kubernetes",
+        "OpenShift",
+        "AKS",
+        "EKS",
+        "GKE",
+        "contenedores",
+        "operator",
+        "microservicios"
+      ],
+      "fases": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F1.4",
+        "F3.12",
+        "F3.13",
+        "F3.14",
+        "F3.34",
+        "F3.21",
+        "F4.2",
+        "F6.2",
+        "F8.1"
+      ],
+      "preguntas_clave": [
+        "q.k8s",
+        "q.stages",
+        "q.logs"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.datos",
+        "B.integraciones",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Políticas de seguridad del clúster que limitan al Operator.",
+        "Volumen de logs no estimado."
+      ],
+      "no_incluido_tipico": [
+        "Cambios en los manifiestos de las aplicaciones.",
+        "Extensiones custom; se derivan a partner."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "cloud-observabilidad",
+      "nombre": "Observabilidad cloud",
+      "nombre_en": "Cloud observability",
+      "descripcion": "Conexión de cuentas AWS, Azure o GCP y monitoreo de servicios gestionados y serverless.",
+      "senales": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "cloud",
+        "Lambda",
+        "serverless",
+        "servicios gestionados"
+      ],
+      "fases": [
+        "F1",
+        "F2",
+        "F3",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F2.2",
+        "F2.3",
+        "F3.5",
+        "F3.13",
+        "F3.26",
+        "F3.27",
+        "F6.2",
+        "F8.4"
+      ],
+      "preguntas_clave": [
+        "q.cloud",
+        "q.componentes"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.integraciones",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Permisos cloud del lado del cliente.",
+        "Tagging incompleto de recursos."
+      ],
+      "no_incluido_tipico": [
+        "Tagging de recursos cloud.",
+        "Despliegue de stacks por Dynatrace Services."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "experiencia-digital",
+      "nombre": "Experiencia digital",
+      "nombre_en": "Digital experience",
+      "descripcion": "RUM web y móvil, Session Replay y monitoreo sintético con ubicaciones públicas o privadas.",
+      "senales": [
+        "RUM",
+        "experiencia de usuario",
+        "sintéticos",
+        "Session Replay",
+        "app móvil",
+        "Core Web Vitals"
+      ],
+      "fases": [
+        "F1",
+        "F2",
+        "F3",
+        "F5",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.10",
+        "F2.12",
+        "F2.13",
+        "F3.15",
+        "F3.16",
+        "F3.17",
+        "F3.18",
+        "F3.30",
+        "F3.31",
+        "F5.3",
+        "F6.2",
+        "F8.4"
+      ],
+      "preguntas_clave": [
+        "q.rum",
+        "q.sinteticos",
+        "q.replay"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.experiencia",
+        "B.ambientes",
+        "B.datos",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Publicación de apps móviles en las tiendas.",
+        "Datos personales en Session Replay."
+      ],
+      "no_incluido_tipico": [
+        "Cambios de código en las aplicaciones.",
+        "Pruebas de carga."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "logs-openpipeline",
+      "nombre": "Logs y OpenPipeline",
+      "nombre_en": "Logs and OpenPipeline",
+      "descripcion": "Ingesta, procesamiento, enmascarado, retención y costo de logs con OpenPipeline.",
+      "senales": [
+        "logs",
+        "OpenPipeline",
+        "retención",
+        "parseo",
+        "enmascarado",
+        "log management"
+      ],
+      "fases": [
+        "F1",
+        "F2",
+        "F3",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.3",
+        "F2.9",
+        "F2.10",
+        "F2.13",
+        "F3.14",
+        "F3.32",
+        "F6.2",
+        "F8.5"
+      ],
+      "preguntas_clave": [
+        "q.logs",
+        "q.retencion"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.datos",
+        "B.alcance",
+        "B.ambientes",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Volumen de logs mayor al previsto.",
+        "Formatos no estándar."
+      ],
+      "no_incluido_tipico": [
+        "Cambios en el formato de logs de las aplicaciones."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "automatizacion-aiops",
+      "nombre": "Automatización y AIOps",
+      "nombre_en": "Automation and AIOps",
+      "descripcion": "Alertamiento, workflows, integraciones ITSM, remediación automática y validación de releases.",
+      "senales": [
+        "workflows",
+        "ServiceNow",
+        "Jira",
+        "remediación",
+        "AIOps",
+        "alertas",
+        "notificaciones",
+        "automatización"
+      ],
+      "fases": [
+        "F1",
+        "F2",
+        "F4",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.10",
+        "F2.14",
+        "F4.4",
+        "F8.1",
+        "F8.2",
+        "F8.3",
+        "F8.4",
+        "F8.5",
+        "F8.6",
+        "F8.7",
+        "F8.8",
+        "F8.9"
+      ],
+      "preguntas_clave": [
+        "q.notificacion",
+        "q.itsm",
+        "q.remediacion",
+        "q.alertas"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.integraciones",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Credenciales y permisos en las herramientas externas.",
+        "Acciones de remediación sin aprobación."
+      ],
+      "no_incluido_tipico": [
+        "Configuración de la herramienta ITSM del lado del cliente.",
+        "Scripts de remediación del cliente."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "slo-sre",
+      "nombre": "SLO y SRE",
+      "nombre_en": "SLOs and SRE",
+      "descripcion": "Programa de SLO: definición de SLI, plantillas, SLO por servicio, alertas por burn rate y validación de releases.",
+      "senales": [
+        "SLO",
+        "SLI",
+        "SLA",
+        "SRE",
+        "burn rate",
+        "error budget"
+      ],
+      "fases": [
+        "F1",
+        "F5",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.10",
+        "F5.1",
+        "F5.2",
+        "F5.3",
+        "F5.4",
+        "F5.5",
+        "F6.1",
+        "F8.7"
+      ],
+      "preguntas_clave": [
+        "q.slo",
+        "q.cicd"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.datos",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Indicadores sin datos validados.",
+        "Objetivos sin dueño de negocio."
+      ],
+      "no_incluido_tipico": [
+        "SLO adicionales a los acordados."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "seguridad-aplicaciones",
+      "nombre": "Seguridad de aplicaciones",
+      "nombre_en": "Application security",
+      "descripcion": "Análisis de vulnerabilidades en tiempo de ejecución, protección de aplicaciones y postura de Kubernetes.",
+      "senales": [
+        "vulnerabilidades",
+        "RVA",
+        "RAP",
+        "seguridad",
+        "KSPM",
+        "postura",
+        "Application Security"
+      ],
+      "fases": [
+        "F1",
+        "F12",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F12.1",
+        "F12.2",
+        "F12.3",
+        "F12.4",
+        "F12.5",
+        "F6.2"
+      ],
+      "preguntas_clave": [
+        "q.seguridad",
+        "q.k8s"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.seguridad",
+        "B.alcance",
+        "B.ambientes",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Licenciamiento de las capacidades de seguridad.",
+        "Bloqueo de tráfico legítimo al activar protección."
+      ],
+      "no_incluido_tipico": [
+        "Corrección de vulnerabilidades.",
+        "Pruebas de penetración."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "assessment-optimizacion",
+      "nombre": "Assessment y optimización",
+      "nombre_en": "Assessment and optimization",
+      "descripcion": "Health check del tenant, consumo DPS, ruido de alertas, accesos y madurez, con informe y hoja de ruta.",
+      "senales": [
+        "health check",
+        "assessment",
+        "diagnóstico",
+        "optimización",
+        "DPS",
+        "costos",
+        "buenas prácticas",
+        "madurez"
+      ],
+      "fases": [
+        "F1",
+        "F11",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F11.1",
+        "F11.2",
+        "F11.3",
+        "F11.4",
+        "F11.5",
+        "F11.6",
+        "F11.7"
+      ],
+      "preguntas_clave": [
+        "q.assessment_alcance",
+        "q.estado_dynatrace",
+        "q.dps"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Acceso de lectura al tenant no disponible a tiempo."
+      ],
+      "no_incluido_tipico": [
+        "Implementación de las recomendaciones.",
+        "Assessment de otras herramientas."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "capacitacion",
+      "nombre": "Capacitación y habilitación",
+      "nombre_en": "Training and enablement",
+      "descripcion": "Sesiones prácticas por audiencia, guía rápida y office hours.",
+      "senales": [
+        "capacitación",
+        "training",
+        "enablement",
+        "taller",
+        "habilitación",
+        "office hours"
+      ],
+      "fases": [
+        "F1",
+        "F7",
+        "F13"
+      ],
+      "actividades_tipicas": [
+        "F1.10",
+        "F13.1",
+        "F13.2",
+        "F13.3",
+        "F7.3"
+      ],
+      "preguntas_clave": [
+        "q.capacitacion"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {
+        "sin_handover": true
+      },
+      "riesgos_tipicos": [
+        "Audiencias con niveles muy distintos.",
+        "Ambiente de práctica no disponible."
+      ],
+      "no_incluido_tipico": [
+        "Certificaciones oficiales de Dynatrace University."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "acompanamiento-recurrente",
+      "nombre": "Acompañamiento recurrente",
+      "nombre_en": "Ongoing support",
+      "descripcion": "Bolsa mensual de horas con seguimiento quincenal, backlog priorizado e informe mensual.",
+      "senales": [
+        "bolsa de horas",
+        "acompañamiento",
+        "retainer",
+        "soporte continuo",
+        "6 meses",
+        "1 año"
+      ],
+      "fases": [
+        "F1",
+        "F14"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F14.1",
+        "F14.2",
+        "F14.3"
+      ],
+      "preguntas_clave": [
+        "q.recurrente",
+        "q.backlog"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.recurrente",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {
+        "sin_handover": true
+      },
+      "riesgos_tipicos": [
+        "Horas no consumidas por falta de requerimientos.",
+        "Requerimientos que exceden la bolsa."
+      ],
+      "no_incluido_tipico": [
+        "Soporte 24x7 o con tiempos de respuesta comprometidos.",
+        "Horas no usadas en el mes."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "genai-observabilidad",
+      "nombre": "Observabilidad de IA generativa",
+      "nombre_en": "Generative AI observability",
+      "descripcion": "Trazas, tokens, costo, latencia y calidad de aplicaciones con LLM, agentes o RAG.",
+      "senales": [
+        "GenAI",
+        "LLM",
+        "IA generativa",
+        "agentes",
+        "RAG",
+        "OpenAI",
+        "Bedrock",
+        "tokens"
+      ],
+      "fases": [
+        "F1",
+        "F3",
+        "F5",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F3.33",
+        "F3.34",
+        "F5.1",
+        "F5.3",
+        "F6.2",
+        "F8.4"
+      ],
+      "preguntas_clave": [
+        "q.genai"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.datos",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Frameworks sin instrumentación estable.",
+        "Datos sensibles en prompts."
+      ],
+      "no_incluido_tipico": [
+        "Evaluación de calidad del modelo.",
+        "Cambios de código en la aplicación."
+      ],
+      "referencias": []
+    },
+    {
+      "id": "infraestructura-especializada",
+      "nombre": "Infraestructura especializada",
+      "nombre_en": "Specialized infrastructure",
+      "descripcion": "Dispositivos de red, mainframe, VMware, SAP u otras tecnologías monitoreadas por extensión.",
+      "senales": [
+        "SNMP",
+        "red",
+        "mainframe",
+        "z/OS",
+        "VMware",
+        "SAP",
+        "extensiones",
+        "appliances"
+      ],
+      "fases": [
+        "F1",
+        "F2",
+        "F3",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "actividades_tipicas": [
+        "F1.1",
+        "F1.4",
+        "F3.8",
+        "F3.9",
+        "F3.10",
+        "F3.28",
+        "F3.29",
+        "F6.2",
+        "F8.4"
+      ],
+      "preguntas_clave": [
+        "q.red",
+        "q.mainframe",
+        "q.sap",
+        "q.extensiones"
+      ],
+      "bloques": [
+        "B.contexto",
+        "B.estado",
+        "B.alcance",
+        "B.ambientes",
+        "B.entregables",
+        "B.operacion"
+      ],
+      "flags": {},
+      "riesgos_tipicos": [
+        "Cobertura de las extensiones oficiales.",
+        "Credenciales y accesos de terceros."
+      ],
+      "no_incluido_tipico": [
+        "Extensiones custom; se derivan a partner.",
+        "Configuración de los dispositivos o del mainframe."
+      ],
+      "referencias": []
+    }
+  ]
+}
