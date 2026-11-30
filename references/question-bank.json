@@ -4,119 +4,91 @@
   "descripcion": "Banco de preguntas para el cuestionario de entrevista y las preguntas mínimas. 'prioridad' 1 y 2 cambian horas; 'minima' marca las que pueden ir en el listado mínimo (máximo 8). 'aplica_a' es 'todos' o una lista de tipos de proyecto. 'afecta' son actividades, comodines de fase (F3.*), factores (FA.*), consideraciones o 'tipo_proyecto'.",
   "regla_minimas": "Preguntar solo lo que falta y cambia horas. Máximo 8, una línea cada una, sin explicación. Orden: prioridad 1 primero.",
   "formatos": {
-    "numero": [
-      "número",
-      "number"
-    ],
-    "lista": [
-      "lista",
-      "list"
-    ],
-    "si-no": [
-      "sí/no",
-      "yes/no"
-    ],
-    "texto": [
-      "texto",
-      "text"
-    ],
-    "fecha": [
-      "fecha",
-      "date"
-    ]
+    "numero": "número",
+    "lista": "lista",
+    "si-no": "sí/no",
+    "texto": "texto",
+    "fecha": "fecha"
   },
   "bloques": [
     {
       "id": "B.contexto",
-      "es": "Contexto y objetivos",
-      "en": "Context and goals"
+      "nombre": "Contexto y objetivos"
     },
     {
       "id": "B.estado",
-      "es": "Estado actual",
-      "en": "Current state"
+      "nombre": "Estado actual"
     },
     {
       "id": "B.alcance",
-      "es": "Aplicaciones y componentes",
-      "en": "Applications and components"
+      "nombre": "Aplicaciones y componentes"
     },
     {
       "id": "B.ambientes",
-      "es": "Ambientes, tenant y accesos",
-      "en": "Environments, tenant and access"
+      "nombre": "Ambientes, tenant y accesos"
     },
     {
       "id": "B.integraciones",
-      "es": "Cloud, integraciones y automatización",
-      "en": "Cloud, integrations and automation"
+      "nombre": "Cloud, integraciones y automatización"
     },
     {
       "id": "B.datos",
-      "es": "Logs, métricas y eventos de negocio",
-      "en": "Logs, metrics and business events"
+      "nombre": "Logs, métricas y eventos de negocio"
     },
     {
       "id": "B.experiencia",
-      "es": "Experiencia digital",
-      "en": "Digital experience"
+      "nombre": "Experiencia digital"
     },
     {
       "id": "B.seguridad",
-      "es": "Seguridad de aplicaciones",
-      "en": "Application security"
+      "nombre": "Seguridad de aplicaciones"
     },
     {
       "id": "B.migracion",
-      "es": "Migración",
-      "en": "Migration"
+      "nombre": "Migración"
     },
     {
       "id": "B.recurrente",
-      "es": "Acompañamiento recurrente",
-      "en": "Ongoing support"
+      "nombre": "Acompañamiento recurrente"
     },
     {
       "id": "B.entregables",
-      "es": "Entregables esperados",
-      "en": "Expected deliverables"
+      "nombre": "Entregables esperados"
     },
     {
       "id": "B.operacion",
-      "es": "Operación, plazos y restricciones",
-      "en": "Operations, timeline and constraints"
+      "nombre": "Operación, plazos y restricciones"
     }
   ],
   "preguntas": [
     {
       "id": "q.objetivo",
       "bloque": "B.contexto",
+      "pregunta": "¿Qué problema de negocio u operación quieren resolver y cómo se medirá el éxito del servicio?",
       "prioridad": 1,
       "minima": true,
       "formato": "texto",
       "aplica_a": "todos",
       "afecta": [
         "tipo_proyecto"
-      ],
-      "es": "¿Qué problema de negocio u operación quieren resolver y cómo se medirá el éxito del servicio?",
-      "en": "What business or operational problem do you want to solve, and how will the success of the service be measured?"
+      ]
     },
     {
       "id": "q.tipo_proyecto",
       "bloque": "B.contexto",
+      "pregunta": "¿Qué tipo de servicio necesitan: implementación inicial, nuevas aplicaciones, migración, optimización, capacitación o acompañamiento continuo?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
       "aplica_a": "todos",
       "afecta": [
         "tipo_proyecto"
-      ],
-      "es": "¿Qué tipo de servicio necesitan: implementación inicial, nuevas aplicaciones, migración, optimización, capacitación o acompañamiento continuo?",
-      "en": "What kind of service do you need: initial implementation, new applications, migration, optimization, training or ongoing support?"
+      ]
     },
     {
       "id": "q.tareas_definidas",
       "bloque": "B.contexto",
+      "pregunta": "¿Qué tareas o cambios ya definidos deben aplicarse y en qué ambientes?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
@@ -125,13 +97,12 @@
       ],
       "afecta": [
         "PC.1"
-      ],
-      "es": "¿Qué tareas o cambios ya definidos deben aplicarse y en qué ambientes?",
-      "en": "Which already defined tasks or changes must be applied, and in which environments?"
+      ]
     },
     {
       "id": "q.casos_uso",
       "bloque": "B.contexto",
+      "pregunta": "¿Cuáles son los 3 a 5 casos de uso prioritarios (por ejemplo, reducir el tiempo de diagnóstico, cumplir un SLA o controlar costos)?",
       "prioridad": 2,
       "minima": false,
       "formato": "lista",
@@ -140,13 +111,12 @@
         "F1.10",
         "F5.*",
         "F6.*"
-      ],
-      "es": "¿Cuáles son los 3 a 5 casos de uso prioritarios (por ejemplo, reducir el tiempo de diagnóstico, cumplir un SLA o controlar costos)?",
-      "en": "What are the 3 to 5 priority use cases (for example, faster troubleshooting, meeting an SLA or cost control)?"
+      ]
     },
     {
       "id": "q.plazo",
       "bloque": "B.contexto",
+      "pregunta": "¿Hay una fecha objetivo, hitos o eventos que condicionen el plan?",
       "prioridad": 2,
       "minima": true,
       "formato": "fecha",
@@ -154,13 +124,12 @@
       "afecta": [
         "F1.12",
         "FA.ventanas"
-      ],
-      "es": "¿Hay una fecha objetivo, hitos o eventos que condicionen el plan?",
-      "en": "Is there a target date, milestones or events that constrain the plan?"
+      ]
     },
     {
       "id": "q.stakeholders",
       "bloque": "B.contexto",
+      "pregunta": "¿Quiénes son el sponsor, los aprobadores y los equipos que participan (TI, desarrollo, negocio, seguridad)?",
       "prioridad": 3,
       "minima": false,
       "formato": "lista",
@@ -170,13 +139,12 @@
         "F1.12",
         "F11.7",
         "F13.1"
-      ],
-      "es": "¿Quiénes son el sponsor, los aprobadores y los equipos que participan (TI, desarrollo, negocio, seguridad)?",
-      "en": "Who are the sponsor, the approvers and the teams involved (IT, development, business, security)?"
+      ]
     },
     {
       "id": "q.estado_dynatrace",
       "bloque": "B.estado",
+      "pregunta": "¿Ya usan Dynatrace? Indiquen SaaS o Managed, cantidad de tenants y si usan dashboards, alertas o configuraciones Classic.",
       "prioridad": 1,
       "minima": true,
       "formato": "texto",
@@ -186,13 +154,12 @@
         "F2.*",
         "F10.*",
         "F11.*"
-      ],
-      "es": "¿Ya usan Dynatrace? Indiquen SaaS o Managed, cantidad de tenants y si usan dashboards, alertas o configuraciones Classic.",
-      "en": "Do you already use Dynatrace? Please state SaaS or Managed, the number of tenants, and whether you use Classic dashboards, alerts or settings."
+      ]
     },
     {
       "id": "q.herramienta_origen",
       "bloque": "B.estado",
+      "pregunta": "¿Desde qué herramienta migran (Checkmk, Zabbix, AppDynamics, New Relic, Datadog, Splunk, Elastic u otra) y qué cubre hoy?",
       "prioridad": 1,
       "minima": true,
       "formato": "texto",
@@ -203,13 +170,12 @@
         "F1.7",
         "F10.7",
         "F10.8"
-      ],
-      "es": "¿Desde qué herramienta migran (Checkmk, Zabbix, AppDynamics, New Relic, Datadog, Splunk, Elastic u otra) y qué cubre hoy?",
-      "en": "Which tool are you migrating from (Checkmk, Zabbix, AppDynamics, New Relic, Datadog, Splunk, Elastic or other), and what does it cover today?"
+      ]
     },
     {
       "id": "q.assessment_alcance",
       "bloque": "B.estado",
+      "pregunta": "¿Qué debe cubrir el assessment (cobertura, configuración, alertamiento, consumo DPS, seguridad o madurez) y quién recibe los resultados?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
@@ -218,13 +184,12 @@
       ],
       "afecta": [
         "F11.*"
-      ],
-      "es": "¿Qué debe cubrir el assessment (cobertura, configuración, alertamiento, consumo DPS, seguridad o madurez) y quién recibe los resultados?",
-      "en": "What should the assessment cover (coverage, configuration, alerting, DPS consumption, security or maturity), and who receives the results?"
+      ]
     },
     {
       "id": "q.dps",
       "bloque": "B.estado",
+      "pregunta": "¿Tienen dudas o metas sobre el consumo DPS (logs, métricas, trazas o retención) que el servicio deba atender?",
       "prioridad": 2,
       "minima": false,
       "formato": "texto",
@@ -235,13 +200,12 @@
       "afecta": [
         "F11.2",
         "F6.6"
-      ],
-      "es": "¿Tienen dudas o metas sobre el consumo DPS (logs, métricas, trazas o retención) que el servicio deba atender?",
-      "en": "Do you have questions or targets on DPS consumption (logs, metrics, traces or retention) that the service should address?"
+      ]
     },
     {
       "id": "q.dolores",
       "bloque": "B.estado",
+      "pregunta": "¿Qué problemas tienen hoy con el monitoreo (ruido de alertas, puntos ciegos, diagnósticos lentos o costos)?",
       "prioridad": 3,
       "minima": false,
       "formato": "lista",
@@ -249,13 +213,12 @@
       "afecta": [
         "F11.*",
         "F8.9"
-      ],
-      "es": "¿Qué problemas tienen hoy con el monitoreo (ruido de alertas, puntos ciegos, diagnósticos lentos o costos)?",
-      "en": "What problems do you have with monitoring today (alert noise, blind spots, slow troubleshooting or costs)?"
+      ]
     },
     {
       "id": "q.apps",
       "bloque": "B.alcance",
+      "pregunta": "¿Cuántas aplicaciones se implementan en este servicio y de qué tipo?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
@@ -263,13 +226,12 @@
       "afecta": [
         "F1.1",
         "F3.*"
-      ],
-      "es": "¿Cuántas aplicaciones se implementan en este servicio y de qué tipo?",
-      "en": "How many applications are in scope for this service, and of what type?"
+      ]
     },
     {
       "id": "q.componentes",
       "bloque": "B.alcance",
+      "pregunta": "Por aplicación, ¿qué componentes y cuántos (hosts, funciones, clústeres, bases de datos, SAP)?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
@@ -278,13 +240,12 @@
         "F1.4",
         "F2.1",
         "F3.*"
-      ],
-      "es": "Por aplicación, ¿qué componentes y cuántos (hosts, funciones, clústeres, bases de datos, SAP)?",
-      "en": "For each application, which components and how many (hosts, functions, clusters, databases, SAP)?"
+      ]
     },
     {
       "id": "q.genai",
       "bloque": "B.alcance",
+      "pregunta": "¿Qué aplicaciones de IA generativa entran, con qué modelos o proveedores (OpenAI, Azure OpenAI, Bedrock, Vertex) y qué frameworks usan?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
@@ -293,13 +254,12 @@
       ],
       "afecta": [
         "F3.33"
-      ],
-      "es": "¿Qué aplicaciones de IA generativa entran, con qué modelos o proveedores (OpenAI, Azure OpenAI, Bedrock, Vertex) y qué frameworks usan?",
-      "en": "Which generative AI applications are in scope, with which models or providers (OpenAI, Azure OpenAI, Bedrock, Vertex), and which frameworks?"
+      ]
     },
     {
       "id": "q.versiones",
       "bloque": "B.alcance",
+      "pregunta": "¿Qué versiones de SO, runtime y base de datos tienen los componentes legacy?",
       "prioridad": 2,
       "minima": true,
       "formato": "lista",
@@ -309,13 +269,12 @@
         "F3.4",
         "F3.8",
         "FA.legacy"
-      ],
-      "es": "¿Qué versiones de SO, runtime y base de datos tienen los componentes legacy?",
-      "en": "Which OS, runtime and database versions do the legacy components run?"
+      ]
     },
     {
       "id": "q.tecnologias",
       "bloque": "B.alcance",
+      "pregunta": "¿En qué tecnologías están construidas las aplicaciones (Java, .NET, Node.js, Python, Go, PHP, C/C++) y en qué sistemas operativos corren?",
       "prioridad": 2,
       "minima": false,
       "formato": "lista",
@@ -325,13 +284,12 @@
         "F3.36",
         "F12.2",
         "FA.legacy"
-      ],
-      "es": "¿En qué tecnologías están construidas las aplicaciones (Java, .NET, Node.js, Python, Go, PHP, C/C++) y en qué sistemas operativos corren?",
-      "en": "Which technologies are the applications built on (Java, .NET, Node.js, Python, Go, PHP, C/C++), and which operating systems do they run on?"
+      ]
     },
     {
       "id": "q.k8s",
       "bloque": "B.alcance",
+      "pregunta": "¿Cuántos clústeres Kubernetes u OpenShift entran, de qué distribución y con cuántos nodos aproximados?",
       "prioridad": 2,
       "minima": true,
       "formato": "lista",
@@ -344,26 +302,24 @@
       "afecta": [
         "F3.12",
         "F12.3"
-      ],
-      "es": "¿Cuántos clústeres Kubernetes u OpenShift entran, de qué distribución y con cuántos nodos aproximados?",
-      "en": "How many Kubernetes or OpenShift clusters are in scope, which distribution, and roughly how many nodes?"
+      ]
     },
     {
       "id": "q.bases_datos",
       "bloque": "B.alcance",
+      "pregunta": "¿Qué bases de datos y versiones se monitorean (SQL Server, Oracle, PostgreSQL, MySQL, Db2, HANA) y cuántas instancias?",
       "prioridad": 2,
       "minima": false,
       "formato": "lista",
       "aplica_a": "todos",
       "afecta": [
         "F3.8"
-      ],
-      "es": "¿Qué bases de datos y versiones se monitorean (SQL Server, Oracle, PostgreSQL, MySQL, Db2, HANA) y cuántas instancias?",
-      "en": "Which databases and versions will be monitored (SQL Server, Oracle, PostgreSQL, MySQL, Db2, HANA), and how many instances?"
+      ]
     },
     {
       "id": "q.sap",
       "bloque": "B.alcance",
+      "pregunta": "¿Hay SAP en el alcance? Indiquen landscapes, versión de NetWeaver o HANA y si hay SAP BTP.",
       "prioridad": 2,
       "minima": false,
       "formato": "texto",
@@ -374,13 +330,12 @@
       ],
       "afecta": [
         "F3.9"
-      ],
-      "es": "¿Hay SAP en el alcance? Indiquen landscapes, versión de NetWeaver o HANA y si hay SAP BTP.",
-      "en": "Is SAP in scope? Please list the landscapes, the NetWeaver or HANA version, and whether SAP BTP is used."
+      ]
     },
     {
       "id": "q.mainframe",
       "bloque": "B.alcance",
+      "pregunta": "¿Hay mainframe IBM z/OS? Indiquen LPAR, regiones CICS o IMS y versiones.",
       "prioridad": 2,
       "minima": true,
       "formato": "texto",
@@ -389,13 +344,12 @@
       ],
       "afecta": [
         "F3.28"
-      ],
-      "es": "¿Hay mainframe IBM z/OS? Indiquen LPAR, regiones CICS o IMS y versiones.",
-      "en": "Is there an IBM z/OS mainframe? Please list the LPARs, CICS or IMS regions and versions."
+      ]
     },
     {
       "id": "q.red",
       "bloque": "B.alcance",
+      "pregunta": "¿Cuántos dispositivos de red se monitorean y de cuántas familias o modelos distintos?",
       "prioridad": 2,
       "minima": true,
       "formato": "numero",
@@ -405,13 +359,12 @@
       ],
       "afecta": [
         "F3.29"
-      ],
-      "es": "¿Cuántos dispositivos de red se monitorean y de cuántas familias o modelos distintos?",
-      "en": "How many network devices will be monitored, and how many distinct families or models?"
+      ]
     },
     {
       "id": "q.extensiones",
       "bloque": "B.alcance",
+      "pregunta": "¿Qué otras tecnologías necesitan monitorear (VMware, middleware, colas, almacenamiento o appliances)?",
       "prioridad": 3,
       "minima": false,
       "formato": "lista",
@@ -419,26 +372,24 @@
       "afecta": [
         "F3.10",
         "F3.11"
-      ],
-      "es": "¿Qué otras tecnologías necesitan monitorear (VMware, middleware, colas, almacenamiento o appliances)?",
-      "en": "Which other technologies do you need to monitor (VMware, middleware, queues, storage or appliances)?"
+      ]
     },
     {
       "id": "q.stages",
       "bloque": "B.ambientes",
+      "pregunta": "¿Qué stages entran en el alcance (dev, qa, prd)?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
       "aplica_a": "todos",
       "afecta": [
         "stages_ambiente"
-      ],
-      "es": "¿Qué stages entran en el alcance (dev, qa, prd)?",
-      "en": "Which stages are in scope (dev, qa, prd)?"
+      ]
     },
     {
       "id": "q.tenant",
       "bloque": "B.ambientes",
+      "pregunta": "¿Un solo tenant para todos los stages o uno por stage?",
       "prioridad": 2,
       "minima": true,
       "formato": "texto",
@@ -446,13 +397,12 @@
       "afecta": [
         "stages_ambiente.tenant_adicional",
         "F1.5"
-      ],
-      "es": "¿Un solo tenant para todos los stages o uno por stage?",
-      "en": "A single tenant for all stages, or one tenant per stage?"
+      ]
     },
     {
       "id": "q.idp",
       "bloque": "B.ambientes",
+      "pregunta": "¿Qué IdP se usa para SAML y se requiere SCIM?",
       "prioridad": 2,
       "minima": true,
       "formato": "texto",
@@ -464,13 +414,12 @@
       "afecta": [
         "F2.4",
         "F2.5"
-      ],
-      "es": "¿Qué IdP se usa para SAML y se requiere SCIM?",
-      "en": "Which IdP is used for SAML, and is SCIM required?"
+      ]
     },
     {
       "id": "q.instalacion",
       "bloque": "B.ambientes",
+      "pregunta": "¿Quién ejecuta las instalaciones (equipo del cliente, Dynatrace o partner) y con qué herramientas de despliegue (Ansible, SCCM, GPO, Helm)?",
       "prioridad": 2,
       "minima": true,
       "formato": "texto",
@@ -479,13 +428,12 @@
         "F3.*",
         "F3.24",
         "F4.1"
-      ],
-      "es": "¿Quién ejecuta las instalaciones (equipo del cliente, Dynatrace o partner) y con qué herramientas de despliegue (Ansible, SCCM, GPO, Helm)?",
-      "en": "Who runs the installations (your team, Dynatrace or a partner), and with which deployment tools (Ansible, SCCM, GPO, Helm)?"
+      ]
     },
     {
       "id": "q.organizacion",
       "bloque": "B.ambientes",
+      "pregunta": "¿Cómo se segmenta el acceso (empresas, aplicaciones, equipos)?",
       "prioridad": 3,
       "minima": false,
       "formato": "texto",
@@ -495,13 +443,12 @@
         "F1.5",
         "F2.6",
         "FA.multiempresa"
-      ],
-      "es": "¿Cómo se segmenta el acceso (empresas, aplicaciones, equipos)?",
-      "en": "How is access segmented (companies, applications, teams)?"
+      ]
     },
     {
       "id": "q.red_acceso",
       "bloque": "B.ambientes",
+      "pregunta": "¿Hay restricciones de red o proxy entre los servidores y el tenant (salida a internet, zonas aisladas)?",
       "prioridad": 3,
       "minima": false,
       "formato": "texto",
@@ -510,13 +457,12 @@
         "F1.4",
         "F2.1",
         "FA.terceros"
-      ],
-      "es": "¿Hay restricciones de red o proxy entre los servidores y el tenant (salida a internet, zonas aisladas)?",
-      "en": "Are there network or proxy restrictions between the servers and the tenant (internet egress, isolated zones)?"
+      ]
     },
     {
       "id": "q.cloud",
       "bloque": "B.integraciones",
+      "pregunta": "¿Cuántas cuentas o suscripciones cloud se conectan?",
       "prioridad": 2,
       "minima": true,
       "formato": "numero",
@@ -524,13 +470,12 @@
       "afecta": [
         "F2.2",
         "F2.3"
-      ],
-      "es": "¿Cuántas cuentas o suscripciones cloud se conectan?",
-      "en": "How many cloud accounts or subscriptions will be connected?"
+      ]
     },
     {
       "id": "q.itsm",
       "bloque": "B.integraciones",
+      "pregunta": "¿Con qué herramientas de ITSM o chat se integra (ServiceNow, Jira, Teams, Slack) y qué debe crearse automáticamente?",
       "prioridad": 2,
       "minima": false,
       "formato": "lista",
@@ -541,13 +486,12 @@
       "afecta": [
         "F8.3",
         "F2.14"
-      ],
-      "es": "¿Con qué herramientas de ITSM o chat se integra (ServiceNow, Jira, Teams, Slack) y qué debe crearse automáticamente?",
-      "en": "Which ITSM or chat tools should be integrated (ServiceNow, Jira, Teams, Slack), and what should be created automatically?"
+      ]
     },
     {
       "id": "q.remediacion",
       "bloque": "B.integraciones",
+      "pregunta": "¿Esperan remediación automática? Indiquen qué acciones y con qué herramienta (Ansible, scripts o runbooks).",
       "prioridad": 2,
       "minima": false,
       "formato": "texto",
@@ -556,13 +500,12 @@
       ],
       "afecta": [
         "F8.8"
-      ],
-      "es": "¿Esperan remediación automática? Indiquen qué acciones y con qué herramienta (Ansible, scripts o runbooks).",
-      "en": "Do you expect automated remediation? Please describe the actions and the tool (Ansible, scripts or runbooks)."
+      ]
     },
     {
       "id": "q.cicd",
       "bloque": "B.integraciones",
+      "pregunta": "¿Quieren validar releases desde el pipeline CI/CD y con qué herramienta (GitHub Actions, GitLab, Jenkins, Azure DevOps)?",
       "prioridad": 2,
       "minima": false,
       "formato": "texto",
@@ -574,13 +517,12 @@
       "afecta": [
         "F8.7",
         "F4.4"
-      ],
-      "es": "¿Quieren validar releases desde el pipeline CI/CD y con qué herramienta (GitHub Actions, GitLab, Jenkins, Azure DevOps)?",
-      "en": "Do you want to validate releases from the CI/CD pipeline, and with which tool (GitHub Actions, GitLab, Jenkins, Azure DevOps)?"
+      ]
     },
     {
       "id": "q.notificacion",
       "bloque": "B.integraciones",
+      "pregunta": "¿Las notificaciones van solo por correo o también a ITSM o chat?",
       "prioridad": 3,
       "minima": false,
       "formato": "texto",
@@ -588,13 +530,12 @@
       "afecta": [
         "F8.1",
         "F8.3"
-      ],
-      "es": "¿Las notificaciones van solo por correo o también a ITSM o chat?",
-      "en": "Are notifications email only, or also ITSM or chat?"
+      ]
     },
     {
       "id": "q.iac",
       "bloque": "B.integraciones",
+      "pregunta": "¿Usan Terraform o Monaco y se integra a un pipeline CI/CD?",
       "prioridad": 3,
       "minima": false,
       "formato": "si-no",
@@ -603,13 +544,12 @@
         "F4.1",
         "F4.2",
         "F4.4"
-      ],
-      "es": "¿Usan Terraform o Monaco y se integra a un pipeline CI/CD?",
-      "en": "Do you use Terraform or Monaco, and will it be integrated into a CI/CD pipeline?"
+      ]
     },
     {
       "id": "q.logs",
       "bloque": "B.datos",
+      "pregunta": "¿Qué fuentes de logs entran, cuántas y con qué volumen diario aproximado (GB/día)?",
       "prioridad": 2,
       "minima": true,
       "formato": "lista",
@@ -625,13 +565,12 @@
         "F3.14",
         "F3.32",
         "F10.4"
-      ],
-      "es": "¿Qué fuentes de logs entran, cuántas y con qué volumen diario aproximado (GB/día)?",
-      "en": "Which log sources are in scope, how many, and with roughly what daily volume (GB/day)?"
+      ]
     },
     {
       "id": "q.negocio",
       "bloque": "B.datos",
+      "pregunta": "¿Qué KPIs de negocio y fuentes de datos alimentan los dashboards de negocio?",
       "prioridad": 3,
       "minima": false,
       "formato": "lista",
@@ -643,13 +582,12 @@
       "afecta": [
         "F3.20",
         "F6.3"
-      ],
-      "es": "¿Qué KPIs de negocio y fuentes de datos alimentan los dashboards de negocio?",
-      "en": "Which business KPIs and data sources feed the business dashboards?"
+      ]
     },
     {
       "id": "q.retencion",
       "bloque": "B.datos",
+      "pregunta": "¿Qué retención necesitan por tipo de dato y hay datos sensibles que deban enmascararse?",
       "prioridad": 3,
       "minima": false,
       "formato": "texto",
@@ -661,26 +599,24 @@
       "afecta": [
         "F2.10",
         "F2.13"
-      ],
-      "es": "¿Qué retención necesitan por tipo de dato y hay datos sensibles que deban enmascararse?",
-      "en": "What retention do you need per data type, and is there sensitive data that must be masked?"
+      ]
     },
     {
       "id": "q.metricas_custom",
       "bloque": "B.datos",
+      "pregunta": "¿Hay métricas propias que deban ingresar (Prometheus, StatsD o API) y cuántas fuentes?",
       "prioridad": 3,
       "minima": false,
       "formato": "numero",
       "aplica_a": "todos",
       "afecta": [
         "F3.34"
-      ],
-      "es": "¿Hay métricas propias que deban ingresar (Prometheus, StatsD o API) y cuántas fuentes?",
-      "en": "Are there custom metrics to ingest (Prometheus, StatsD or API), and how many sources?"
+      ]
     },
     {
       "id": "q.rum",
       "bloque": "B.experiencia",
+      "pregunta": "¿Cuántas aplicaciones web y móviles (iOS, Android) se monitorean con RUM y con qué tráfico aproximado?",
       "prioridad": 2,
       "minima": true,
       "formato": "lista",
@@ -690,13 +626,12 @@
       "afecta": [
         "F3.15",
         "F3.16"
-      ],
-      "es": "¿Cuántas aplicaciones web y móviles (iOS, Android) se monitorean con RUM y con qué tráfico aproximado?",
-      "en": "How many web and mobile applications (iOS, Android) will be monitored with RUM, and with roughly what traffic?"
+      ]
     },
     {
       "id": "q.replay",
       "bloque": "B.experiencia",
+      "pregunta": "¿Requieren Session Replay? ¿Qué datos deben enmascararse y cómo gestionan el consentimiento?",
       "prioridad": 2,
       "minima": false,
       "formato": "texto",
@@ -706,13 +641,12 @@
       "afecta": [
         "F3.30",
         "F2.13"
-      ],
-      "es": "¿Requieren Session Replay? ¿Qué datos deben enmascararse y cómo gestionan el consentimiento?",
-      "en": "Do you need Session Replay? Which data must be masked, and how is consent managed?"
+      ]
     },
     {
       "id": "q.sinteticos",
       "bloque": "B.experiencia",
+      "pregunta": "¿Cuántos monitores sintéticos necesitan (HTTP, browser o API multi-paso) y desde qué ubicaciones (públicas o privadas)?",
       "prioridad": 2,
       "minima": true,
       "formato": "lista",
@@ -725,13 +659,12 @@
         "F3.18",
         "F3.31",
         "F2.12"
-      ],
-      "es": "¿Cuántos monitores sintéticos necesitan (HTTP, browser o API multi-paso) y desde qué ubicaciones (públicas o privadas)?",
-      "en": "How many synthetic monitors do you need (HTTP, browser or multi-step API), and from which locations (public or private)?"
+      ]
     },
     {
       "id": "q.seguridad",
       "bloque": "B.seguridad",
+      "pregunta": "¿Qué capacidades de seguridad entran (análisis de vulnerabilidades, protección en tiempo de ejecución, postura de Kubernetes) y sobre cuántas aplicaciones o clústeres?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
@@ -740,13 +673,12 @@
       ],
       "afecta": [
         "F12.*"
-      ],
-      "es": "¿Qué capacidades de seguridad entran (análisis de vulnerabilidades, protección en tiempo de ejecución, postura de Kubernetes) y sobre cuántas aplicaciones o clústeres?",
-      "en": "Which security capabilities are in scope (vulnerability analytics, runtime protection, Kubernetes posture), and for how many applications or clusters?"
+      ]
     },
     {
       "id": "q.seguridad_procesos",
       "bloque": "B.seguridad",
+      "pregunta": "¿Cómo gestionan hoy las vulnerabilidades (responsables, herramientas y plazos de corrección)?",
       "prioridad": 3,
       "minima": false,
       "formato": "texto",
@@ -756,13 +688,12 @@
       "afecta": [
         "F12.4",
         "F12.5"
-      ],
-      "es": "¿Cómo gestionan hoy las vulnerabilidades (responsables, herramientas y plazos de corrección)?",
-      "en": "How do you manage vulnerabilities today (owners, tools and remediation timelines)?"
+      ]
     },
     {
       "id": "q.inventario_migracion",
       "bloque": "B.migracion",
+      "pregunta": "¿Cuántos elementos hay que migrar: management zones, alerting profiles, notificaciones, dashboards, reglas de logs, alertas o checks?",
       "prioridad": 1,
       "minima": true,
       "formato": "lista",
@@ -779,13 +710,12 @@
         "F10.7",
         "F10.8",
         "F6.4"
-      ],
-      "es": "¿Cuántos elementos hay que migrar: management zones, alerting profiles, notificaciones, dashboards, reglas de logs, alertas o checks?",
-      "en": "How many items must be migrated: management zones, alerting profiles, notifications, dashboards, log rules, alerts or checks?"
+      ]
     },
     {
       "id": "q.managed",
       "bloque": "B.migracion",
+      "pregunta": "¿Cuántos entornos Managed se migran, con cuántos hosts y configuraciones, y hay requisitos de residencia de datos?",
       "prioridad": 1,
       "minima": true,
       "formato": "texto",
@@ -795,13 +725,12 @@
       "afecta": [
         "F10.6",
         "F10.9"
-      ],
-      "es": "¿Cuántos entornos Managed se migran, con cuántos hosts y configuraciones, y hay requisitos de residencia de datos?",
-      "en": "How many Managed environments will be migrated, with how many hosts and settings, and are there data residency requirements?"
+      ]
     },
     {
       "id": "q.paridad",
       "bloque": "B.migracion",
+      "pregunta": "¿Necesitan doble corrida con la herramienta actual y validación de paridad antes de apagarla?",
       "prioridad": 2,
       "minima": false,
       "formato": "si-no",
@@ -813,13 +742,12 @@
       "afecta": [
         "F3.23",
         "F10.10"
-      ],
-      "es": "¿Necesitan doble corrida con la herramienta actual y validación de paridad antes de apagarla?",
-      "en": "Do you need a parallel run with the current tool and a parity check before switching it off?"
+      ]
     },
     {
       "id": "q.oleadas",
       "bloque": "B.migracion",
+      "pregunta": "¿Cuántas oleadas de despliegue o corte proponen y cuántos hosts por oleada?",
       "prioridad": 2,
       "minima": false,
       "formato": "numero",
@@ -830,13 +758,12 @@
       "afecta": [
         "F3.24",
         "F10.9"
-      ],
-      "es": "¿Cuántas oleadas de despliegue o corte proponen y cuántos hosts por oleada?",
-      "en": "How many rollout or cutover waves do you plan, and how many hosts per wave?"
+      ]
     },
     {
       "id": "q.recurrente",
       "bloque": "B.recurrente",
+      "pregunta": "¿Por cuántos meses y con cuántas horas por mes esperan el acompañamiento? ¿Qué cadencia de seguimiento prefieren?",
       "prioridad": 1,
       "minima": true,
       "formato": "texto",
@@ -845,13 +772,12 @@
       ],
       "afecta": [
         "F14.*"
-      ],
-      "es": "¿Por cuántos meses y con cuántas horas por mes esperan el acompañamiento? ¿Qué cadencia de seguimiento prefieren?",
-      "en": "For how many months and how many hours per month do you expect the support? Which follow-up cadence do you prefer?"
+      ]
     },
     {
       "id": "q.backlog",
       "bloque": "B.recurrente",
+      "pregunta": "¿Qué tipo de requerimientos esperan resolver con la bolsa (configuraciones, dashboards, alertas o análisis de problemas)?",
       "prioridad": 2,
       "minima": false,
       "formato": "lista",
@@ -860,13 +786,12 @@
       ],
       "afecta": [
         "F14.2"
-      ],
-      "es": "¿Qué tipo de requerimientos esperan resolver con la bolsa (configuraciones, dashboards, alertas o análisis de problemas)?",
-      "en": "Which kinds of requests do you expect the hours to cover (settings, dashboards, alerts or problem analysis)?"
+      ]
     },
     {
       "id": "q.entregables",
       "bloque": "B.entregables",
+      "pregunta": "¿Cuántos dashboards, SLO, notebooks y workflows esperan?",
       "prioridad": 1,
       "minima": true,
       "formato": "numero",
@@ -876,13 +801,12 @@
         "F6.*",
         "F7.*",
         "F8.*"
-      ],
-      "es": "¿Cuántos dashboards, SLO, notebooks y workflows esperan?",
-      "en": "How many dashboards, SLOs, notebooks and workflows do you expect?"
+      ]
     },
     {
       "id": "q.alertas",
       "bloque": "B.entregables",
+      "pregunta": "¿Cuántas alertas o detectores adicionales esperan y sobre qué datos (métricas, logs o eventos de negocio)?",
       "prioridad": 2,
       "minima": false,
       "formato": "numero",
@@ -891,13 +815,12 @@
         "F8.4",
         "F8.5",
         "F8.9"
-      ],
-      "es": "¿Cuántas alertas o detectores adicionales esperan y sobre qué datos (métricas, logs o eventos de negocio)?",
-      "en": "How many additional alerts or detectors do you expect, and on which data (metrics, logs or business events)?"
+      ]
     },
     {
       "id": "q.slo",
       "bloque": "B.entregables",
+      "pregunta": "¿Tienen SLA o SLO definidos? ¿Para cuántos servicios críticos y con qué indicadores (disponibilidad, latencia, errores)?",
       "prioridad": 2,
       "minima": false,
       "formato": "texto",
@@ -908,13 +831,12 @@
       ],
       "afecta": [
         "F5.*"
-      ],
-      "es": "¿Tienen SLA o SLO definidos? ¿Para cuántos servicios críticos y con qué indicadores (disponibilidad, latencia, errores)?",
-      "en": "Do you have SLAs or SLOs defined? For how many critical services, and with which indicators (availability, latency, errors)?"
+      ]
     },
     {
       "id": "q.documentacion",
       "bloque": "B.entregables",
+      "pregunta": "¿Qué documentos esperan (arquitectura, procedimientos o runbooks)?",
       "prioridad": 3,
       "minima": false,
       "formato": "lista",
@@ -922,13 +844,12 @@
       "afecta": [
         "F1.6",
         "F3.22"
-      ],
-      "es": "¿Qué documentos esperan (arquitectura, procedimientos, runbooks) y en qué idioma?",
-      "en": "Which documents do you expect (architecture, procedures, runbooks), and in which language?"
+      ]
     },
     {
       "id": "q.capacitacion",
       "bloque": "B.entregables",
+      "pregunta": "¿Qué audiencias se capacitan, cuántas personas y cuántas sesiones esperan?",
       "prioridad": 3,
       "minima": false,
       "formato": "texto",
@@ -936,74 +857,67 @@
       "afecta": [
         "F13.*",
         "F7.3"
-      ],
-      "es": "¿Qué audiencias se capacitan, cuántas personas y cuántas sesiones esperan?",
-      "en": "Which audiences will be trained, how many people, and how many sessions do you expect?"
+      ]
     },
     {
       "id": "q.ventanas",
       "bloque": "B.operacion",
+      "pregunta": "¿Los cambios requieren ventanas formales por stage? ¿Con qué anticipación se aprueban?",
       "prioridad": 2,
       "minima": false,
       "formato": "texto",
       "aplica_a": "todos",
       "afecta": [
         "FA.ventanas"
-      ],
-      "es": "¿Los cambios requieren ventanas formales por stage? ¿Con qué anticipación se aprueban?",
-      "en": "Do changes require formal windows per stage? How far in advance are they approved?"
+      ]
     },
     {
       "id": "q.terceros",
       "bloque": "B.operacion",
+      "pregunta": "¿Qué terceros intervienen (proveedor de infraestructura, red, DBA, SAP Basis o partner) y quién los coordina?",
       "prioridad": 2,
       "minima": false,
       "formato": "lista",
       "aplica_a": "todos",
       "afecta": [
         "FA.terceros"
-      ],
-      "es": "¿Qué terceros intervienen (proveedor de infraestructura, red, DBA, SAP Basis o partner) y quién los coordina?",
-      "en": "Which third parties are involved (infrastructure provider, network, DBA, SAP Basis or partner), and who coordinates them?"
+      ]
     },
     {
       "id": "q.disponibilidad",
       "bloque": "B.operacion",
+      "pregunta": "¿Qué disponibilidad tendrá el equipo del cliente para sesiones y ejecución (horas por semana)?",
       "prioridad": 3,
       "minima": false,
       "formato": "texto",
       "aplica_a": "todos",
       "afecta": [
         "bolsa-acompanamiento"
-      ],
-      "es": "¿Qué disponibilidad tendrá el equipo del cliente para sesiones y ejecución (horas por semana)?",
-      "en": "How much time will your team have for sessions and execution (hours per week)?"
+      ]
     },
     {
       "id": "q.modalidad",
       "bloque": "B.operacion",
+      "pregunta": "¿El servicio es remoto o requiere sesiones presenciales?",
       "prioridad": 3,
       "minima": false,
       "formato": "texto",
       "aplica_a": "todos",
       "afecta": [
         "propuesta"
-      ],
-      "es": "¿El servicio es remoto o requiere sesiones presenciales? ¿En qué idioma se entregan los documentos?",
-      "en": "Is the service remote, or are on-site sessions required? In which language should documents be delivered?"
+      ]
     },
     {
       "id": "q.ia",
       "bloque": "B.operacion",
+      "pregunta": "¿La política del cliente permite usar asistentes de IA con datos de observabilidad?",
       "prioridad": 4,
       "minima": false,
       "formato": "si-no",
       "aplica_a": "todos",
       "afecta": [
         "F7.3"
-      ],
-      "es": "¿La política del cliente permite usar asistentes de IA con datos de observabilidad?",
-      "en": "Does your policy allow AI assistants to work with observability data?"
+      ]
     }
   ]
 }

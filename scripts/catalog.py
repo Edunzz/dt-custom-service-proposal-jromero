@@ -11,7 +11,7 @@ Uso:
   python -I catalog.py preguntas [--tipo <id>] [--minimas]
   python -I catalog.py factores                      factores de ajuste y stages
   python -I catalog.py referencias                   proyectos de referencia
-  python -I catalog.py stats                         conteos por fase y calibración
+  python -I catalog.py resumen                       conteos por fase y calibración
 """
 import json
 import sys
@@ -73,7 +73,7 @@ def main():
 
     if cmd == "tipos":
         for t in tipos.values():
-            refs = f"  ref: {', '.join(t['referencias'])}" if t["referencias"] else ""
+            refs = f"  referencia: {', '.join(t['referencias'])}" if t["referencias"] else ""
             print(f"{t['id']:30} {t['nombre']}. Fases: {' '.join(t['fases'])}{refs}")
             print(f"{'':30} Señales: {', '.join(t['senales'])}")
     elif cmd == "tipo":
@@ -82,20 +82,20 @@ def main():
             sel = {"tipo_proyecto": [t["id"]],
                    "actividades": {a: (idx[a][2].get("cantidad_ref") or 1) for a in t["actividades_tipicas"]},
                    "stages": 1, "automatizacion": True, "tenants": 1, "factores": [], "fijar_fases": {},
-                   "handover_h": None, "proyecto_en_curso": t["flags"].get("proyecto_en_curso", False),
-                   "sin_handover": t["flags"].get("sin_handover", False)}
+                   "handover_h": None, "proyecto_en_curso": t["opciones"].get("proyecto_en_curso", False),
+                   "sin_handover": t["opciones"].get("sin_handover", False)}
             print(json.dumps(sel, ensure_ascii=False, indent=2))
             return
         print(f"{t['nombre']} ({t['id']}): {t['descripcion']}")
-        if t["flags"]:
-            print("Flags:", json.dumps(t["flags"]))
+        if t["opciones"]:
+            print("Opciones:", json.dumps(t["opciones"], ensure_ascii=False))
         print("Fases típicas:", " > ".join(t["fases"]))
         print("Actividades típicas (punto de partida; ajustar cantidades al contexto):")
         for a in t["actividades_tipicas"]:
             print("  " + line(*idx[a]))
         print("Preguntas clave:")
         for q in t["preguntas_clave"]:
-            print(f"  {q:22} {preguntas[q]['es']}")
+            print(f"  {q:22} {preguntas[q]['pregunta']}")
         print("Riesgos típicos:", " | ".join(t["riesgos_tipicos"]))
         print("No incluido típico:", " | ".join(t["no_incluido_tipico"]))
         if t["referencias"]:
@@ -115,7 +115,7 @@ def main():
         f, t, a = idx.get(arg) or sys.exit(f"Actividad desconocida: {arg}")
         print(json.dumps({"fase": f"{f['id']} {f['nombre']}", "tipo": t, **a}, ensure_ascii=False, indent=2))
         for q in a.get("datos_requeridos", []):
-            print(f"  {q}: {preguntas[q]['es']}" if q in preguntas else f"  {q}: (no está en el banco)")
+            print(f"  {q}: {preguntas[q]['pregunta']}" if q in preguntas else f"  {q}: (no está en el banco)")
     elif cmd == "buscar":
         q = norm(" ".join(x for x in sys.argv[2:] if not x.startswith("--")))
         for f, t, a in acts(base):
@@ -126,14 +126,14 @@ def main():
         tsel = opt("--tipo")
         tsel = [tsel] if isinstance(tsel, str) else []
         clave = {c for t in tsel for c in tipos[t]["preguntas_clave"]}
-        bloques = {b["id"]: b["es"] for b in bank["bloques"]}
+        bloques = {b["id"]: b["nombre"] for b in bank["bloques"]}
         for qq in bank["preguntas"]:
             if not matches(qq, tsel):
                 continue
             p = 1 if qq["id"] in clave else qq["prioridad"]
             if "--minimas" in sys.argv and not (qq["minima"] or qq["id"] in clave):
                 continue
-            print(f"P{p} {qq['id']:22} {bloques[qq['bloque']]:<36} {qq['es']}")
+            print(f"P{p} {qq['id']:22} {bloques[qq['bloque']]:<36} {qq['pregunta']}")
     elif cmd == "factores":
         for f in base["factores_ajuste"]:
             ef = f"×{f['factor']}" if "factor" in f else f"+{f['ajuste_h']} h"
@@ -147,7 +147,7 @@ def main():
             fases = " ".join(f"{k}:{v:g}" for k, v in r["fases_h"].items())
             print(f"{r['id']:28} {r.get('tipo_proyecto', '-'):26} {r['total_h']:>6g} h  {fases}")
             print(f"{'':28} {r['tipo']}")
-    elif cmd == "stats":
+    elif cmd == "resumen":
         c, por_fase = Counter(), Counter()
         for f, t, a in acts(base):
             c[a["calibracion"]] += 1

@@ -1,13 +1,12 @@
 """Genera el EML de la propuesta con el formato Outlook de referencia y valida su contenido.
 
 Uso:
-  python -I build_proposal_eml.py <propuesta.json> <salida.eml> [--check-links]
+  python -I build_proposal_eml.py <propuesta.json> <salida.eml> [--validar-enlaces]
 
 Formato de texto dentro del JSON:
   - Enlaces: [texto](https://...)
   - Celdas y detalles: string o lista de líneas. "" agrega una línea en blanco;
     "+ texto" agrega un sub-ítem con sangría.
-  - "idioma": "es" (por defecto) o "en". Cambia asunto, saludo, intro, títulos, encabezados y validaciones.
   - "iniciativa" (opcional) se agrega al asunto: "<cliente> <iniciativa>: ...".
   - "proyecto_en_curso" o "sin_handover": la propuesta no exige la fase de handover
     (y con proyecto_en_curso tampoco la fase de entendimiento).
@@ -32,35 +31,11 @@ TD = CELL + ";text-align:left"
 TABLE = ('<table role="presentation" style="border-collapse:collapse;border-spacing:0;margin:5px 0 8px;'
          'font-family:Aptos,Arial,sans-serif;font-size:11pt;line-height:1.2;color:rgb(0,0,0)">')
 DEFAULT_TO = [{"nombre": "", "email": "destinatario@dynatrace.com"}]
-
-TEXTS = {
-    "es": {
-        "subject": "{titulo}: Estimación de esfuerzo, horas y entregables",
-        "hello": "Hola", "and": "y", "greet_end": ":", "greet_alone": "Hola,",
-        "intro": "Comparto la propuesta de servicios técnicos Dynatrace para {cliente}.",
-        "close": "Regards,",
-        "secs": ["Resumen del contexto", "Alcance", "Prerrequisitos para iniciar", "Plan, fases y estrategia",
-                 "Entregables", "Riesgos y mitigación", "No incluido", "Supuestos de estimación"],
-        "h_fases": ["Fase", "Estrategia y actividades a alto nivel", "Duración (h)"],
-        "h_ent": ["Entregable", "Detalle", "Valor aportado"],
-        "h_rie": ["Riesgo", "Impacto", "Mitigación breve"],
-        "valor": "Valor", "impacto": "Impacto", "mitigacion": "Mitigación",
-        "first_phase": "1. Entendimiento", "decimal": ",",
-    },
-    "en": {
-        "subject": "{titulo}: Effort, hours and deliverables estimate",
-        "hello": "Hi", "and": "and", "greet_end": ",", "greet_alone": "Hi,",
-        "intro": "Please find below the Dynatrace technical services proposal for {cliente}.",
-        "close": "Regards,",
-        "secs": ["Context summary", "Scope", "Prerequisites", "Plan, phases and strategy",
-                 "Deliverables", "Risks and mitigation", "Out of scope", "Estimation assumptions"],
-        "h_fases": ["Phase", "High-level strategy and activities", "Duration (h)"],
-        "h_ent": ["Deliverable", "Detail", "Value"],
-        "h_rie": ["Risk", "Impact", "Mitigation"],
-        "valor": "Value", "impacto": "Impact", "mitigacion": "Mitigation",
-        "first_phase": "1. Understanding", "decimal": ".",
-    },
-}
+SUBJECT = "{titulo}: Estimación de esfuerzo, horas y entregables"
+INTRO = "Comparto la propuesta de servicios técnicos Dynatrace para {cliente}."
+CIERRE = "Regards,"
+SECCIONES = ["Resumen del contexto", "Alcance", "Prerrequisitos para iniciar", "Plan, fases y estrategia",
+             "Entregables", "Riesgos y mitigación", "No incluido", "Supuestos de estimación"]
 REQUIRED = ["cliente", "resumen", "alcance", "prerrequisitos", "fases", "entregables", "riesgos", "no_incluido"]
 
 
@@ -119,25 +94,23 @@ def section_html(title, body):
             % (FONT, html.escape(title), body))
 
 
-def fmt_h(x, idioma="es"):
-    s = str(int(x)) if float(x).is_integer() else str(x)
-    return s.replace(".", TEXTS.get(idioma, TEXTS["es"])["decimal"])
+def fmt_h(x):
+    return str(int(x)) if float(x).is_integer() else str(x).replace(".", ",")
 
 
-def greeting(to, idioma="es"):
-    tx = TEXTS.get(idioma, TEXTS["es"])
+def greeting(to):
     named = [r for r in to if r.get("nombre")]
     if not named:
-        return tx["greet_alone"], tx["greet_alone"]
+        return "Hola,", "Hola,"
     h = ['<a href="mailto:%s">@%s</a>' % (html.escape(r["email"]), html.escape(r["nombre"])) for r in named]
     t = ["@%s" % r["nombre"] for r in named]
-    join = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " %s " % tx["and"] + xs[-1]
-    return "%s %s%s" % (tx["hello"], join(h), tx["greet_end"]), "%s %s%s" % (tx["hello"], join(t), tx["greet_end"])
+    join = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
+    return "Hola %s:" % join(h), "Hola %s:" % join(t)
 
 
-def html_page(body, idioma="es"):
+def html_page(body):
     return f"""<!doctype html>
-<html lang="{idioma}">
+<html lang="es">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <style type="text/css">p{{margin-top:0;margin-bottom:0}} table{{mso-table-lspace:0pt;mso-table-rspace:0pt}}</style>
@@ -164,24 +137,22 @@ def make_message(to, cc, subject, body_text, body_html):
 
 
 def validate(p, total, errors, warnings):
-    idioma = p.get("idioma", "es")
-    tx = TEXTS[idioma]
     words = lambda s: len(inline_text(s).split())
     if words(p["resumen"]) > 40:
         errors.append("Resumen supera 40 palabras (%d)" % words(p["resumen"]))
     if words(p["alcance"]) > 45:
         errors.append("Alcance supera 45 palabras (%d)" % words(p["alcance"]))
-    if not re.search(r"(^|\s)%s h\b" % re.escape(fmt_h(total, idioma)), p["alcance"]):
-        errors.append("El alcance no menciona el total exacto: %s h" % fmt_h(total, idioma))
+    if not re.search(r"(^|\s)%s h\b" % re.escape(fmt_h(total)), p["alcance"]):
+        errors.append("El alcance no menciona el total exacto: %s h" % fmt_h(total))
     fases = p["fases"]
     en_curso = p.get("proyecto_en_curso", False)
     sin_ho = en_curso or p.get("sin_handover", False)
     nombre = lambda f: " ".join(lines(f["nombre"]))
-    if not en_curso and not nombre(fases[0]).startswith(tx["first_phase"]):
-        errors.append("La primera fase debe empezar con '%s...'" % tx["first_phase"])
+    if not en_curso and not nombre(fases[0]).startswith("1. Entendimiento"):
+        errors.append("La primera fase debe ser '1. Entendimiento, contextualización...'")
     if not sin_ho:
         if "handover" not in nombre(fases[-1]).lower():
-            errors.append("La última fase debe ser de documentación y handover")
+            errors.append("La última fase debe ser 'Documentación y handover'")
         else:
             resto = sum(f["horas"] for f in fases[:-1])
             calc = max(2, math.floor(resto * 0.07))
@@ -200,8 +171,7 @@ def validate(p, total, errors, warnings):
     for key in ("prerrequisitos", "entregables", "no_incluido", "supuestos"):
         if not p.get(key):
             warnings.append("Sección vacía: %s" % key)
-    texto = json.dumps(p, ensure_ascii=False)
-    if " · " in texto:
+    if " · " in json.dumps(p, ensure_ascii=False):
         warnings.append("La propuesta usa ' · ' como separador; usar ' - ', ' / ' o ' | '")
 
 
@@ -220,19 +190,17 @@ def check_links(p):
 
 
 def build(p):
-    idioma = p.get("idioma", "es")
-    tx = TEXTS[idioma]
     total = sum(f["horas"] for f in p["fases"])
     to = p.get("para") or DEFAULT_TO
-    g_html, g_text = greeting(to, idioma)
+    g_html, g_text = greeting(to)
     cliente = p["cliente"]
     titulo = cliente + (" " + p["iniciativa"] if p.get("iniciativa") else "")
-    intro = p.get("intro", tx["intro"].format(cliente=cliente))
-    cierre = p.get("cierre", tx["close"])
-    s = tx["secs"]
+    intro = p.get("intro", INTRO.format(cliente=cliente))
+    cierre = p.get("cierre", CIERRE)
+    s = SECCIONES
 
     fase_rows = [[cell_html(f["nombre"], nowrap=True), cell_html(f["actividades"]),
-                  cell_html(fmt_h(f["horas"], idioma), align="right")] for f in p["fases"]]
+                  cell_html(fmt_h(f["horas"]), align="right")] for f in p["fases"]]
     ent_rows = [[cell_html(e["entregable"]), cell_html(e["detalle"]), cell_html(e["valor"])] for e in p["entregables"]]
     rie_rows = [[cell_html(r["riesgo"]), cell_html(r["impacto"]), cell_html(r["mitigacion"])] for r in p["riesgos"]]
     nota = ('<p style="margin:0">%s</p>' % inline_html(p["nota_fases"])) if p.get("nota_fases") else ""
@@ -241,9 +209,10 @@ def build(p):
         (s[0], '<p style="margin:0">%s</p>' % inline_html(p["resumen"])),
         (s[1], '<p style="margin:0">%s</p>' % inline_html(p["alcance"])),
         (s[2], ul_html(p["prerrequisitos"])),
-        (s[3], table_html(tx["h_fases"], fase_rows, fmt_h(total, idioma)) + nota),
-        (s[4], table_html(tx["h_ent"], ent_rows)),
-        (s[5], table_html(tx["h_rie"], rie_rows)),
+        (s[3], table_html(["Fase", "Estrategia y actividades a alto nivel", "Duración (h)"], fase_rows, fmt_h(total))
+         + nota),
+        (s[4], table_html(["Entregable", "Detalle", "Valor aportado"], ent_rows)),
+        (s[5], table_html(["Riesgo", "Impacto", "Mitigación breve"], rie_rows)),
         (s[6], ul_html(p["no_incluido"])),
     ]
     if p.get("supuestos"):
@@ -254,7 +223,7 @@ def build(p):
 <ol start="1" style="margin:9px 0 5px 22px;padding-left:18px;background-color:rgb(255,255,255)">
 {chr(10).join(section_html(t, b) for t, b in secs)}
 </ol>
-<p style="margin:8px 0 0;line-height:1.25">{html.escape(cierre)}</p>""", idioma)
+<p style="margin:8px 0 0;line-height:1.25">{html.escape(cierre)}</p>""")
 
     t = [g_text, "", intro, ""]
     n = 0
@@ -268,22 +237,21 @@ def build(p):
     head(s[2]); t += ["     *   " + inline_text(x) for x in p["prerrequisitos"]] + [""]
     head(s[3])
     for f in p["fases"]:
-        t.append("%s | %s h" % (" ".join(lines(f["nombre"])), fmt_h(f["horas"], idioma)))
+        t.append("%s | %s h" % (" ".join(lines(f["nombre"])), fmt_h(f["horas"])))
         t += ["    " + inline_text(x) if x else "" for x in lines(f["actividades"])]
-    t += ["Total | %s h" % fmt_h(total, idioma), ""]
+    t += ["Total | %s h" % fmt_h(total), ""]
     if p.get("nota_fases"):
         t += [inline_text(p["nota_fases"]), ""]
     head(s[4])
     for e in p["entregables"]:
-        t.append("- %s: %s %s: %s" % (inline_text(e["entregable"]),
-                                      " ".join(inline_text(x) for x in lines(e["detalle"]) if x),
-                                      tx["valor"], inline_text(e["valor"])))
+        t.append("- %s: %s Valor: %s" % (inline_text(e["entregable"]),
+                                         " ".join(inline_text(x) for x in lines(e["detalle"]) if x),
+                                         inline_text(e["valor"])))
     t.append("")
     head(s[5])
     for r in p["riesgos"]:
-        t.append("- %s %s: %s %s: %s" % (inline_text(r["riesgo"]), tx["impacto"], inline_text(r["impacto"]),
-                                         tx["mitigacion"],
-                                         " ".join(inline_text(x) for x in lines(r["mitigacion"]) if x)))
+        t.append("- %s Impacto: %s Mitigación: %s" % (inline_text(r["riesgo"]), inline_text(r["impacto"]),
+                                                      " ".join(inline_text(x) for x in lines(r["mitigacion"]) if x)))
     t.append("")
     head(s[6]); t += ["     *   " + inline_text(x) for x in p["no_incluido"]] + [""]
     if p.get("supuestos"):
@@ -291,7 +259,7 @@ def build(p):
     t += [cierre]
     body_text = "\n".join(t) + "\n"
 
-    subject = p.get("asunto") or tx["subject"].format(titulo=titulo)
+    subject = p.get("asunto") or SUBJECT.format(titulo=titulo)
     return make_message(to, p.get("cc"), subject, body_text, body_html), total
 
 
@@ -306,13 +274,10 @@ def main():
     if faltan:
         print("ERROR: faltan campos obligatorios: " + ", ".join(faltan))
         sys.exit(1)
-    if p.get("idioma", "es") not in TEXTS:
-        print("ERROR: idioma no soportado: %s (usar es o en)" % p["idioma"])
-        sys.exit(1)
     msg, total = build(p)
     errors, warnings = [], []
     validate(p, total, errors, warnings)
-    if "--check-links" in sys.argv:
+    if "--validar-enlaces" in sys.argv:
         urls, bad = check_links(p)
         print("Enlaces revisados: %d" % len(urls))
         errors += ["Enlace no disponible: %s (%s)" % b for b in bad]
@@ -323,10 +288,8 @@ def main():
             print("ERROR:", e)
         sys.exit(1)
     out.write_bytes(msg.as_bytes())
-    idioma = p.get("idioma", "es")
-    print("OK %s | Asunto: %s | Para: %s | Total: %s h | Fases: %s"
-          % (out, msg["Subject"], msg["To"], fmt_h(total, idioma),
-             " + ".join(fmt_h(f["horas"], idioma) for f in p["fases"])))
+    print("Generado %s | Asunto: %s | Para: %s | Total: %s h | Fases: %s"
+          % (out, msg["Subject"], msg["To"], fmt_h(total), " + ".join(fmt_h(f["horas"]) for f in p["fases"])))
 
 
 if __name__ == "__main__":

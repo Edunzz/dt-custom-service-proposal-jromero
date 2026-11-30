@@ -16,21 +16,20 @@ estimación. Sale de `question-bank.json` filtrado por los tipos de `project-typ
 3. Escribir la entrada con la forma de `assets/example-questionnaire.json` en el directorio de trabajo y ejecutar:
 
 ```
-python -I <skill>/scripts/questionnaire.py build cuestionario-entrada-<slug>.json cuestionario-<slug>.md
-python -I <skill>/scripts/questionnaire.py build cuestionario-entrada-<slug>.json cuestionario-<slug>.md --eml cuestionario-<slug>.eml
+python -I <skill>/scripts/questionnaire.py generar cuestionario-entrada-<slug>.json cuestionario-<slug>.md
+python -I <skill>/scripts/questionnaire.py generar cuestionario-entrada-<slug>.json cuestionario-<slug>.md --eml cuestionario-<slug>.eml
 ```
 
 | Campo | Uso |
 |---|---|
 | `tipos_proyecto` | Define los bloques y las preguntas clave (suben a prioridad 1). Vacío: cuestionario general. |
-| `idioma` | `es` o `en`. Cambia preguntas, bloques y el correo. |
 | `nivel` | `completo` (todo lo que aplica) o `esencial` (solo prioridad 1 y 2). |
 | `conocido` | Respuestas que ya da el contexto. |
 | `incluir` / `excluir` | Ids del banco para forzar o quitar preguntas. |
 | `para` / `cc` | Destinatarios del `.eml`. |
 
 ## Qué contiene
-- **`.md` para el consultor:** encabezado con cliente, tipos e idioma; bloques (contexto, estado actual, aplicaciones,
+- **`.md` para el consultor:** encabezado con cliente y tipos; bloques (contexto, estado actual, aplicaciones,
   ambientes, integraciones, datos, experiencia digital, seguridad, migración, acompañamiento, entregables y operación);
   cada pregunta con código (`C2`), prioridad (`P1` a `P4`), id, formato esperado, actividades que afecta y la línea
   `R:` para la respuesta. Al final, "Notas de la entrevista".
@@ -45,12 +44,12 @@ redactar la propuesta (riesgos, supuestos, prerrequisitos).
 - El consultor escribe en las líneas `R:` durante o después de la sesión. Si algo no aplica: "No aplica".
 - Si el usuario entrega notas, un acta o la transcripción, Claude completa las líneas `R:` con lo que digan, sin
   inventar, y marca lo dudoso con `(confirmar)`. Lo que no encaja en ninguna pregunta va a "Notas de la entrevista".
-- No mover los códigos ni los ids: `check` los usa para leer el archivo.
+- No mover los códigos ni los ids: `revisar` los usa para leer el archivo.
 
-## Leerlo y pasar a la estimación
+## Revisarlo y pasar a la estimación
 
 ```
-python -I <skill>/scripts/questionnaire.py check cuestionario-<slug>.md --json respuestas-<slug>.json
+python -I <skill>/scripts/questionnaire.py revisar cuestionario-<slug>.md --json respuestas-<slug>.json
 ```
 
 - Muestra respondidas, pendientes por prioridad y lo que sigue `(confirmar)`.

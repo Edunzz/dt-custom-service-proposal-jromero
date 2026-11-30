@@ -1,20 +1,20 @@
 # dt-custom-service-proposal-jromero
 
 Skill para Claude Code que estima esfuerzo, horas y entregables de **cualquier servicio de Dynatrace Services** y
-genera la propuesta como un correo `.eml` listo para revisar en Outlook, en español o inglés. Antes de estimar, arma
+genera la propuesta como un correo `.eml` listo para revisar en Outlook. Antes de estimar, arma
 el **cuestionario para la entrevista** con el cliente según el tipo de proyecto y, una vez respondido, lo usa como
 punto de partida. Las horas salen de una línea base de actividades en JSON, versionada y trazable, no de la memoria
-del modelo.
+del modelo. Todo lo que entra y sale de la skill está en español.
 
-Presentación del journey (v3): [docs/journey-estimacion-de-servicios-v3.pdf](docs/journey-estimacion-de-servicios-v3.pdf)
+Presentación del journey (v4): [docs/journey-estimacion-de-servicios-v4.pdf](docs/journey-estimacion-de-servicios-v4.pdf)
 
 | | |
 |---|---|
 | Versión de la skill | 3.0.0 (`SKILL.md`) |
 | Línea base | 2.0, actualizada el 2026-11-30: 124 actividades en 14 fases (`references/activity-baseline.json`) |
 | Tipos de proyecto | 19 (`references/project-types.json`) |
-| Banco de preguntas | 59 preguntas en español e inglés (`references/question-bank.json`) |
-| Idiomas de salida | Español e inglés |
+| Banco de preguntas | 59 preguntas (`references/question-bank.json`) |
+| Idioma | Español: comandos, mensajes, JSON, cuestionarios y propuestas |
 | Dependencias | Python 3, solo librería estándar |
 
 ## Novedades de la 3.0
@@ -23,8 +23,8 @@ Presentación del journey (v3): [docs/journey-estimacion-de-servicios-v3.pdf](do
   experiencia digital, logs, automatización, SLO, seguridad, assessment, capacitación, acompañamiento recurrente,
   GenAI, infraestructura especializada y más), cada uno con fases y actividades típicas, preguntas clave, riesgos y
   exclusiones.
-- **Cuestionario de entrevista:** `questionnaire.py build` genera el cuestionario por bloques y prioridad (y un
-  borrador `.eml` para enviarlo al cliente); `questionnaire.py check` lee el cuestionario respondido y decide si ya se
+- **Cuestionario de entrevista:** `questionnaire.py generar` crea el cuestionario por bloques y prioridad (y un
+  borrador `.eml` para enviarlo al cliente); `questionnaire.py revisar` lee el cuestionario respondido y decide si ya se
   puede estimar o qué preguntas mínimas faltan.
 - **Línea base 2.0:** 5 fases nuevas (assessment, migración de configuraciones, seguridad de aplicaciones,
   acompañamiento recurrente y capacitación) y 51 actividades nuevas: 50 con su PERT registrado y una bolsa de horas
@@ -32,7 +32,8 @@ Presentación del journey (v3): [docs/journey-estimacion-de-servicios-v3.pdf](do
 - **Estimación más controlada:** selección inicial por tipo, actividades ad hoc con PERT, fases fijadas por el
   consultor, `sin_handover`, aviso cuando los valores iniciales pesan más del 30 % y comparación con la referencia del
   tipo, con salida JSON.
-- **Propuesta en inglés**, campo `iniciativa` en el asunto y aviso si se usa " · " como separador.
+- **Todo en español:** comandos, mensajes, claves JSON, cuestionarios y propuestas. Además, campo `iniciativa` en el
+  asunto y aviso si se usa " · " como separador.
 - **Herramientas nuevas:** `catalog.py` (consulta sin leer los JSON completos) y `check_baseline.py` (integridad).
 - Las 73 actividades de la línea base anterior conservan sus horas: Gloria se sigue reproduciendo en 140 h.
 
@@ -94,7 +95,7 @@ Lo que **no** hace:
 | 3. Validar datos | Claude / skill | Preguntas mínimas o luz verde |
 | 4. Tenant y documentación | Claude / dtctl / docs | Riesgos y prerrequisitos con fuente oficial |
 | 5. Estimar | Claude / línea base | Horas por fase trazables |
-| 6. Versión inicial | Claude / consultor | Propuesta `.eml` lista para Outlook, en español o inglés |
+| 6. Versión inicial | Claude / consultor | Propuesta `.eml` lista para Outlook |
 
 Si faltan datos, el flujo vuelve a la entrevista con las preguntas mínimas. Los ajustes del consultor sobre la
 versión inicial alimentan la recalibración de la línea base.
@@ -135,7 +136,7 @@ git clone https://github.com/JoseRomeroDT/dt-custom-service-proposal-jromero.git
 Para usarla solo en un proyecto, clónala en `<proyecto>/.claude/skills/dt-custom-service-proposal-jromero`.
 Claude Code lee `SKILL.md`; `README.md` y `docs/` no afectan su funcionamiento.
 
-Verificación (debe terminar en `OK` y reproducir `gloria-2026-10` en 140 h):
+Verificación (debe terminar en `Sin errores` y reproducir `gloria-2026-10` en 140 h):
 
 ```bash
 cd ~/.claude/skills/dt-custom-service-proposal-jromero
@@ -152,9 +153,8 @@ entrevista", "preguntas para el levantamiento" o "qué preguntar para estimar".
 |---|---|
 | "Prepárame el cuestionario para la entrevista con `<cliente>`: quieren migrar de Zabbix y medir pagos" | Clasifica (migración + negocio) y genera el cuestionario con lo ya sabido marcado para confirmar |
 | "Mándale las preguntas al cliente antes de la sesión" | Genera también el `.eml` con las preguntas, sin datos internos |
-| "Ya hice la entrevista, estas son mis notas: ..." | Completa las líneas `R:` del cuestionario, ejecuta `check` y estima si no faltan P1 |
+| "Ya hice la entrevista, estas son mis notas: ..." | Completa las líneas `R:` del cuestionario, ejecuta `revisar` y estima si no faltan P1 |
 | "Estima los servicios para `<cliente>` con este contexto: ..." | Valida, estima y genera el `.eml`, o devuelve las preguntas mínimas |
-| "Hazla en inglés" | Genera la propuesta con `"idioma": "en"` |
 | "Genera con supuestos lo que falte" | Estima y registra cada dato faltante como supuesto en la sección 8 |
 | "Baja la fase 3 a 40 h y regenera" | Fija esa fase, recalcula el handover y el total y regenera el `.eml` |
 | "Cierra la propuesta" | Agrega el proyecto a `proyectos_referencia` y, si el ajuste fue sistemático, recalibra |
@@ -177,7 +177,6 @@ Entrada (ver `assets/example-questionnaire.json`):
   "cliente": "Cliente Ejemplo",
   "iniciativa": "Migración desde Zabbix",
   "tipos_proyecto": ["migracion-herramienta", "observabilidad-negocio"],
-  "idioma": "es",
   "nivel": "completo",
   "conocido": {"q.herramienta_origen": "Zabbix 6.0: unos 300 servidores", "q.stages": "prd y qa"},
   "excluir": ["q.ia"],
@@ -186,7 +185,7 @@ Entrada (ver `assets/example-questionnaire.json`):
 ```
 
 ```bash
-python -I scripts/questionnaire.py build entrada.json cuestionario-cliente.md --eml cuestionario-cliente.eml
+python -I scripts/questionnaire.py generar entrada.json cuestionario-cliente.md --eml cuestionario-cliente.eml
 ```
 
 Extracto del `.md` generado (35 preguntas en 8 bloques para el ejemplo):
@@ -213,7 +212,7 @@ R:
 Después de la entrevista:
 
 ```bash
-python -I scripts/questionnaire.py check cuestionario-cliente.md --json respuestas-cliente.json
+python -I scripts/questionnaire.py revisar cuestionario-cliente.md --json respuestas-cliente.json
 ```
 
 ```text
@@ -221,7 +220,7 @@ Respondidas 13 de 35 | Pendientes: P1 0, P2 12, P3 o más 10 | Por confirmar: 3
 Decisión: LISTO PARA ESTIMAR. Usar las respuestas como contexto (paso 1 de la estimación); las P2 pendientes van como supuestos.
 ```
 
-Si quedan P1 pendientes, `check` imprime las preguntas mínimas (máximo 8) listas para responder al consultor.
+Si quedan P1 pendientes, `revisar` imprime las preguntas mínimas (máximo 8) listas para responder al consultor.
 
 ## Tipos de proyecto
 
@@ -254,14 +253,14 @@ actividades típicas, las preguntas clave, los riesgos y las exclusiones de cada
 
 | Paso | Qué hace | Notas |
 |---|---|---|
-| 1. Extraer | Toma del contexto o de `respuestas-<slug>.json` cliente, objetivo, aplicaciones, componentes, versiones, stages, tenant, cloud, IdP, integraciones, entregables, restricciones e idioma | - |
+| 1. Extraer | Toma del contexto o de `respuestas-<slug>.json` cliente, objetivo, aplicaciones, componentes, versiones, stages, tenant, cloud, IdP, integraciones, entregables y restricciones | - |
 | 2. Clasificar | Elige 1 a 3 tipos de proyecto | El primero es el principal |
 | 3. Validar | Cruza el contexto con los `datos_requeridos` de cada actividad. Con contexto `dtctl`, revisa el tenant en solo lectura | Las consultas consumen DPS del cliente: ventanas cortas |
 | 4. Decidir | Datos completos: continúa. Faltan datos que cambian horas: solo preguntas. Pedido explícito de supuestos: continúa y los registra | Sin estimación ni `.eml` mientras falten datos |
 | 5. Cotejar | Verifica versiones, prerrequisitos y límites en docs.dynatrace.com, Dynatrace Hub y repositorios oficiales | Lo que no se valida pasa a prerrequisito o riesgo |
 | 6. Estimar | Parte de `catalog.py tipo <id> --seleccion`, ajusta cantidades y ejecuta `estimate.py` | Actividad sin base: PERT en `actividades_nuevas` |
-| 7. Redactar | Escribe la propuesta en JSON según `references/proposal-writing.md` | Español o inglés |
-| 8. Generar | Ejecuta `build_proposal_eml.py ... --check-links` | Corrige y regenera hasta que no haya errores |
+| 7. Redactar | Escribe la propuesta en JSON según `references/proposal-writing.md` | - |
+| 8. Generar | Ejecuta `build_proposal_eml.py ... --validar-enlaces` | Corrige y regenera hasta que no haya errores |
 | 9. Responder | Tabla `Fase \| h`, total, ruta del `.eml`, hallazgos y avisos | Avisa si los valores iniciales pesan en el total |
 
 ![Cómo decide la skill antes de estimar](docs/images/validacion.drawio.png)
@@ -343,7 +342,7 @@ Los factores solo se aplican si el contexto los justifica.
 | `cencosud-checkmk-2026-11` | `migracion-herramienta` | Migración asistida de monitoreo de infraestructura desde Checkmk | 160 h |
 
 `estimate.py` compara cada estimación con las referencias de sus tipos y avisa si el total se aleja más del 40 % de la
-del tipo principal. `--ref` reproduce el primer proyecto como prueba de regresión.
+del tipo principal. `--referencia` reproduce el primer proyecto como prueba de regresión.
 
 ## Reglas de estimación
 
@@ -363,19 +362,20 @@ del tipo principal. `--ref` reproduce el primer proyecto como prueba de regresi�
 
 ## Estructura del correo
 
-| Parte | Español | Inglés |
-|---|---|---|
-| Asunto | `<Cliente> <Iniciativa>: Estimación de esfuerzo, horas y entregables` | `<Client> <Initiative>: Effort, hours and deliverables estimate` |
-| Saludo | `Hola @Apellido, Nombre y @Apellido, Nombre:` | `Hi @Last, First and @Last, First,` |
-| 1 | Resumen del contexto (máximo 40 palabras) | Context summary |
-| 2 | Alcance (máximo 45 palabras, empieza con el total) | Scope |
-| 3 | Prerrequisitos para iniciar | Prerequisites |
-| 4 | Plan, fases y estrategia, con total y nota del esfuerzo del cliente | Plan, phases and strategy |
-| 5 | Entregables | Deliverables |
-| 6 | Riesgos y mitigación | Risks and mitigation |
-| 7 | No incluido | Out of scope |
-| 8 | Supuestos de estimación | Estimation assumptions |
-| Cierre | `Regards,` (Outlook agrega la firma) | `Regards,` |
+| Parte | Contenido |
+|---|---|
+| Asunto | `<Cliente> <Iniciativa>: Estimación de esfuerzo, horas y entregables` |
+| Saludo | `Hola @Apellido, Nombre y @Apellido, Nombre:` (sin destinatarios: `Hola,`) |
+| Intro | `Comparto la propuesta de servicios técnicos Dynatrace para <Cliente>.` |
+| 1 | Resumen del contexto (máximo 40 palabras) |
+| 2 | Alcance (máximo 45 palabras, empieza con el total) |
+| 3 | Prerrequisitos para iniciar |
+| 4 | Plan, fases y estrategia, con total y nota del esfuerzo del cliente |
+| 5 | Entregables |
+| 6 | Riesgos y mitigación |
+| 7 | No incluido |
+| 8 | Supuestos de estimación |
+| Cierre | `Regards,` (cierre habitual; Outlook agrega la firma) |
 
 El correo no lleva preguntas, comandos, DQL, YAML ni pasos de configuración: debe ser entendible para técnicos,
 negocio y ventas sin permitir que un tercero replique la implementación. Las reglas completas de redacción están en
@@ -397,14 +397,14 @@ python -I scripts/catalog.py fase F10                       # actividades de una
 python -I scripts/catalog.py actividad F12.2                # detalle y datos requeridos
 python -I scripts/catalog.py buscar kubernetes              # búsqueda en el catálogo
 python -I scripts/catalog.py preguntas --tipo capacitacion --minimas
-python -I scripts/catalog.py factores                       # también: referencias, fases, stats
+python -I scripts/catalog.py factores                       # también: referencias, fases, resumen
 ```
 
 ### `scripts/questionnaire.py`
 
 ```bash
-python -I scripts/questionnaire.py build <entrada.json> <cuestionario.md> [--eml <cuestionario.eml>]
-python -I scripts/questionnaire.py check <cuestionario.md> [--json <respuestas.json>]
+python -I scripts/questionnaire.py generar <entrada.json> <cuestionario.md> [--eml <cuestionario.eml>]
+python -I scripts/questionnaire.py revisar <cuestionario.md> [--json <respuestas.json>]
 ```
 
 Ver [Cuestionario de entrevista](#cuestionario-de-entrevista).
@@ -413,7 +413,7 @@ Ver [Cuestionario de entrevista](#cuestionario-de-entrevista).
 
 ```bash
 python -I scripts/estimate.py <seleccion.json> [--json]
-python -I scripts/estimate.py --ref
+python -I scripts/estimate.py --referencia
 ```
 
 Selección (solo `actividades` es obligatorio; ejemplo completo en `assets/example-selection.json`):
@@ -443,7 +443,7 @@ F8      16  Workflows
 F9       7  Documentación y handover
 TOTAL 112
 Peso de valores 'inicial': 51.4 % de las horas de actividades
-Referencia cencosud-checkmk-2026-11 (160 h): -30 %. Por fase (esta/ref): F1 12/22 | F10 13/0 | F3 47/92 | ...
+Referencia cencosud-checkmk-2026-11 (160 h): -30 %. Por fase (esta / referencia): F1 12/22 | F10 13/0 | F3 47/92 | ...
 AVISO: El 51 % de las horas de actividades sale de valores 'inicial' (límite 30 %): revisar cantidades y avisarlo al consultor
 ```
 
@@ -456,12 +456,12 @@ sobre el resto.
 Genera el `.eml` (multipart texto y HTML con estilos en línea para Outlook) y valida la propuesta.
 
 ```bash
-python -I scripts/build_proposal_eml.py <propuesta.json> <salida.eml> [--check-links]
+python -I scripts/build_proposal_eml.py <propuesta.json> <salida.eml> [--validar-enlaces]
 ```
 
 - Enlaces: `[texto](https://...)`. Celdas: string o lista de líneas; `""` agrega una línea en blanco y `"+ texto"`
   un sub-ítem.
-- Campos opcionales: `idioma` (`es`/`en`), `iniciativa`, `para`, `cc`, `asunto`, `intro`, `cierre`, `nota_fases`,
+- Campos opcionales: `iniciativa`, `para`, `cc`, `asunto`, `intro`, `cierre`, `nota_fases`,
   `handover_fijado_por_usuario`, `proyecto_en_curso`, `sin_handover`.
 - Si hay errores (palabras, total en el alcance, primera y última fase, handover, horas, enlaces), termina con código
   1 y no escribe el archivo.
@@ -495,11 +495,11 @@ SKILL.md                          Instrucciones que lee Claude Code
 references/
   activity-baseline.json          Línea base: fases, actividades, labels, factores y referencias
   project-types.json              19 tipos de proyecto
-  question-bank.json              Banco de 59 preguntas (es/en) por bloque y prioridad
+  question-bank.json              Banco de 59 preguntas por bloque y prioridad
   questionnaire.md                Cuestionario de entrevista: generar, completar y leer
   questions-format.md             Validación de datos y preguntas mínimas
   estimation-method.md            Selección de actividades, factores, PERT y recalibración
-  proposal-writing.md             Estructura y redacción del correo (es/en)
+  proposal-writing.md             Estructura y redacción del correo
 scripts/
   catalog.py                      Consulta del catálogo y selección inicial por tipo
   questionnaire.py                Genera y lee el cuestionario
@@ -511,7 +511,7 @@ assets/
   example-questionnaire.json      Entrada de ejemplo del cuestionario (cliente ficticio)
   example-selection.json          Selección de ejemplo para estimate.py (cliente ficticio)
 docs/
-  journey-estimacion-de-servicios-v3.pdf   Presentación del journey
+  journey-estimacion-de-servicios-v4.pdf   Presentación del journey
   images/*.drawio.png             Diagramas (PNG con el XML de draw.io embebido, editables)
   diagrams/*.drawio               Fuentes de los diagramas
 ```
@@ -523,25 +523,24 @@ docs/
   skill avisa cuando pesan en el total y conviene calibrarlos con las primeras propuestas reales de cada tipo.
 - Las consultas con `dtctl` sobre el tenant del cliente consumen DPS del cliente. La skill usa consultas acotadas,
   ventanas cortas y nunca cambia el contexto activo.
-- `--check-links` hace una petición GET a cada enlace de la propuesta; requiere salida a internet.
+- `--validar-enlaces` hace una petición GET a cada enlace de la propuesta; requiere salida a internet.
 - La skill no usa blogs, foros ni sitios de partners como respaldo principal; solo documentación oficial.
 - Outlook agrega la firma al abrir el borrador; los `.eml` no la incluyen.
 
 ## Presentación del journey
 
-[docs/journey-estimacion-de-servicios-v3.pdf](docs/journey-estimacion-de-servicios-v3.pdf) explica el recorrido de la
+[docs/journey-estimacion-de-servicios-v4.pdf](docs/journey-estimacion-de-servicios-v4.pdf) explica el recorrido de la
 entrevista a la versión inicial en 11 láminas: journey en 6 etapas, stack, cuestionario de la entrevista, validación
 de datos, tenant y documentación oficial, estimación con la línea base y versión inicial en Outlook.
 
-Cambios de la v3 (skill 3.0.0):
+Cambios de la v4 (skill 3.0.0) frente a la v2:
 
 | Lámina | v2 | v3 |
 |---|---|---|
-| 4 | La entrevista produce "contexto del cliente en notas" | La skill genera el cuestionario según el tipo de proyecto; resultado: cuestionario respondido. Las etapas 2, 3, 5 y 6 reflejan clasificación, respuestas P1, comparación con referencias e idioma |
+| 4 | La entrevista produce "contexto del cliente en notas" | La skill genera el cuestionario según el tipo de proyecto; resultado: cuestionario respondido. Las etapas 2, 3 y 5 reflejan clasificación, respuestas P1 y comparación con referencias |
 | 5 | Skill con línea base y dos scripts | Línea base, 19 tipos, 59 preguntas y los scripts del cuestionario y del catálogo |
 | 6 (nueva) | - | "Etapa 1: el cuestionario de la entrevista": entradas, salidas y los 19 tipos agrupados |
 | 9 | 73 actividades, 22 iniciales | 124 actividades en 14 fases, 44 calibradas, 72 iniciales con PERT |
-| 10 | Estructura del correo | Estructura del correo en español o inglés |
 
 Cambios de la v2 (skill 2.0.0), frente a la presentación original del 25/10/2026: memoria frente a calibración,
 nombre completo de la skill, alcance de Gloria solo en prd, uso de `dtctl` al validar, cifras de la línea base 1.1,
@@ -551,5 +550,5 @@ factores y handover con mínimo de 2 h, y separadores "/" y "|" en los diagramas
 
 | Skill | Línea base | Cambios |
 |---|---|---|
-| 3.0.0 | 2.0 (2026-11-30) | Cualquier tipo de servicio (19 tipos), cuestionario de entrevista, 124 actividades, propuesta en inglés, `catalog.py`, `questionnaire.py`, `check_baseline.py`, presentación v3 |
+| 3.0.0 | 2.0 (2026-11-30) | Cualquier tipo de servicio (19 tipos), cuestionario de entrevista, 124 actividades, todo en español, `catalog.py`, `questionnaire.py`, `check_baseline.py`, presentación v4 |
 | 2.0.0 | 1.1 (2026-11-04) | 73 actividades y 4 proyectos de referencia; primera publicación del repositorio con README y presentación v2 |

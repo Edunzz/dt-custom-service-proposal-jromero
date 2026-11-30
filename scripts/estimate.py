@@ -2,7 +2,7 @@
 
 Uso:
   python -I estimate.py <seleccion.json> [--json]   estima una selección de actividades
-  python -I estimate.py --ref                       reproduce el proyecto de referencia con cantidad_ref
+  python -I estimate.py --referencia                reproduce el proyecto de referencia con cantidad_ref
 
 seleccion.json (solo "actividades" es obligatorio):
 {
@@ -169,7 +169,8 @@ def compare(base, tipos_sel, fases, total):
         for k in fases:
             if k not in por_fase:
                 por_fase[k] = (fases[k]["h"], 0)
-        out.append({"id": r["id"], "tipo": r["tipo_proyecto"], "total_ref": r["total_h"], "diff_pct": round(diff, 1),
+        out.append({"id": r["id"], "tipo": r["tipo_proyecto"], "total_referencia": r["total_h"],
+                    "diferencia_pct": round(diff, 1),
                     "por_fase": por_fase, "notas": r.get("tipo", "")})
     return out
 
@@ -179,7 +180,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     flags = [a for a in sys.argv[1:] if a.startswith("--")]
     base = load()
-    if "--ref" in flags:
+    if "--referencia" in flags:
         sel = {"actividades": {}}
         for fid, (fase, _, a) in index(base).items():
             if a.get("cantidad_ref"):
@@ -201,8 +202,8 @@ def main():
     total = sum(d["h"] for d in fases.values())
     comp = compare(base, tipos_sel, fases, total)
     for c in comp:
-        if c["tipo"] == tipos_sel[0] and abs(c["diff_pct"]) > 40:
-            avisos.append(f"El total difiere {c['diff_pct']:+.0f} % de {c['id']} ({c['total_ref']} h): revisar cantidades "
+        if c["tipo"] == tipos_sel[0] and abs(c["diferencia_pct"]) > 40:
+            avisos.append(f"El total difiere {c['diferencia_pct']:+.0f} % de {c['id']} ({c['total_referencia']} h): revisar cantidades "
                           "o justificar la diferencia con el contexto")
 
     if "--json" in flags:
@@ -224,14 +225,15 @@ def main():
         print(f"Peso de valores 'inicial': {meta['pct_inicial']:g} % de las horas de actividades")
         for c in comp:
             fases_txt = " | ".join(f"{k} {a}/{b}" for k, (a, b) in sorted(c["por_fase"].items()))
-            print(f"Referencia {c['id']} ({c['total_ref']} h): {c['diff_pct']:+g} %. Por fase (esta/ref): {fases_txt}")
+            print(f"Referencia {c['id']} ({c['total_referencia']} h): {c['diferencia_pct']:+g} %. "
+                  f"Por fase (esta / referencia): {fases_txt}")
         for a in avisos:
             print("AVISO:", a)
 
-    if "--ref" in flags:
+    if "--referencia" in flags:
         esperado = base["proyectos_referencia"][0]
         ok = all(fases[k]["h"] == v for k, v in esperado["fases_h"].items()) and total == esperado["total_h"]
-        print("Reproduce", esperado["id"], "->", "OK" if ok else "DIFERENTE")
+        print(f"Reproduce {esperado['id']}: {'CORRECTO' if ok else 'DIFERENTE'}")
         sys.exit(0 if ok else 1)
 
 

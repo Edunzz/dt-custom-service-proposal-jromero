@@ -86,8 +86,8 @@ def main():
             errors.append(f"{q['id']}: bloque desconocido {q['bloque']}")
         if q["formato"] not in bank["formatos"]:
             errors.append(f"{q['id']}: formato desconocido {q['formato']}")
-        if not q.get("es") or not q.get("en"):
-            errors.append(f"{q['id']}: falta el texto en español o inglés")
+        if not q.get("pregunta"):
+            errors.append(f"{q['id']}: falta el texto de la pregunta")
         if q["aplica_a"] != "todos":
             for t in q["aplica_a"]:
                 if t not in tipo_ids:
@@ -146,7 +146,7 @@ def main():
         print("AVISO:", w)
     for e in errors:
         print("ERROR:", e)
-    print("OK" if not errors else f"{len(errors)} errores")
+    print("Sin errores" if not errors else f"{len(errors)} errores")
     sys.exit(1 if errors else 0)
 
 

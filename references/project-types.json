@@ -6,7 +6,6 @@
     {
       "id": "implementacion-greenfield",
       "nombre": "Implementación inicial",
-      "nombre_en": "Initial implementation",
       "descripcion": "Primer despliegue de Dynatrace o tenant nuevo: arquitectura, configuración inicial, primeras aplicaciones, SLO, dashboards, workflows y handover.",
       "senales": [
         "tenant nuevo",
@@ -76,7 +75,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Versiones de SO, runtime o base de datos cerca o fuera de soporte.",
         "Disponibilidad del equipo del cliente para ejecutar instalaciones.",
@@ -94,7 +93,6 @@
     {
       "id": "expansion-aplicaciones",
       "nombre": "Expansión a nuevas aplicaciones",
-      "nombre_en": "Expansion to new applications",
       "descripcion": "Incorporar nuevas aplicaciones, equipos o tecnologías a un tenant que ya funciona. La fase 2 solo entra si cambian accesos o segmentación.",
       "senales": [
         "nuevas aplicaciones",
@@ -140,7 +138,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Configuraciones existentes que no siguen una nomenclatura común.",
         "Versiones fuera de soporte."
@@ -155,7 +153,6 @@
     {
       "id": "proyecto-en-curso",
       "nombre": "Proyecto en curso",
-      "nombre_en": "Ongoing project",
       "descripcion": "Aplicar cambios o hallazgos ya definidos en un servicio en ejecución. Sin fase 1 ni handover; cada tarea incluye verificación y traspaso.",
       "senales": [
         "aplicar cambios",
@@ -178,7 +175,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {
+      "opciones": {
         "proyecto_en_curso": true
       },
       "riesgos_tipicos": [
@@ -196,7 +193,6 @@
     {
       "id": "observabilidad-negocio",
       "nombre": "Observabilidad de negocio",
-      "nombre_en": "Business observability",
       "descripcion": "Business events, business flows, SLO y dashboards de negocio sobre procesos end-to-end.",
       "senales": [
         "business events",
@@ -241,7 +237,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Datos de negocio que no llegan o no están validados.",
         "Aplicaciones que no se pueden instrumentar."
@@ -257,7 +253,6 @@
     {
       "id": "migracion-herramienta",
       "nombre": "Migración desde otra herramienta",
-      "nombre_en": "Migration from another tool",
       "descripcion": "Reemplazo de otra herramienta de monitoreo (Checkmk, Zabbix, AppDynamics, New Relic, Datadog, Splunk, Elastic) con inventario, paridad, pilotos y despliegue por oleadas.",
       "senales": [
         "migración",
@@ -310,7 +305,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Funciones de la herramienta actual sin equivalente directo.",
         "Hosts o SO no soportados.",
@@ -328,7 +323,6 @@
     {
       "id": "migracion-classic",
       "nombre": "Migración Classic a la plataforma actual",
-      "nombre_en": "Classic to latest platform migration",
       "descripcion": "Migrar configuraciones y contenido Classic: management zones a segmentos y políticas, alerting profiles a workflows, dashboards, reglas de logs y eventos de métricas.",
       "senales": [
         "Classic",
@@ -369,7 +363,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Configuraciones Classic sin equivalente directo.",
         "Usuarios que dependen de vistas Classic."
@@ -383,7 +377,6 @@
     {
       "id": "migracion-managed-saas",
       "nombre": "Migración Managed a SaaS",
-      "nombre_en": "Managed to SaaS migration",
       "descripcion": "Mover entornos Dynatrace Managed a SaaS: configuraciones como código, accesos, reapuntado de agentes por oleadas y validación.",
       "senales": [
         "Managed",
@@ -422,7 +415,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Requisitos de residencia de datos.",
         "Conectividad de los agentes hacia SaaS.",
@@ -437,7 +430,6 @@
     {
       "id": "kubernetes-cloud-native",
       "nombre": "Kubernetes y cloud native",
-      "nombre_en": "Kubernetes and cloud native",
       "descripcion": "Monitoreo de clústeres Kubernetes u OpenShift con Dynatrace Operator, workloads, logs y métricas.",
       "senales": [
         "Kubernetes",
@@ -486,7 +478,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Políticas de seguridad del clúster que limitan al Operator.",
         "Volumen de logs no estimado."
@@ -500,7 +492,6 @@
     {
       "id": "cloud-observabilidad",
       "nombre": "Observabilidad cloud",
-      "nombre_en": "Cloud observability",
       "descripcion": "Conexión de cuentas AWS, Azure o GCP y monitoreo de servicios gestionados y serverless.",
       "senales": [
         "AWS",
@@ -543,7 +534,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Permisos cloud del lado del cliente.",
         "Tagging incompleto de recursos."
@@ -557,7 +548,6 @@
     {
       "id": "experiencia-digital",
       "nombre": "Experiencia digital",
-      "nombre_en": "Digital experience",
       "descripcion": "RUM web y móvil, Session Replay y monitoreo sintético con ubicaciones públicas o privadas.",
       "senales": [
         "RUM",
@@ -604,7 +594,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Publicación de apps móviles en las tiendas.",
         "Datos personales en Session Replay."
@@ -618,7 +608,6 @@
     {
       "id": "logs-openpipeline",
       "nombre": "Logs y OpenPipeline",
-      "nombre_en": "Logs and OpenPipeline",
       "descripcion": "Ingesta, procesamiento, enmascarado, retención y costo de logs con OpenPipeline.",
       "senales": [
         "logs",
@@ -659,7 +648,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Volumen de logs mayor al previsto.",
         "Formatos no estándar."
@@ -672,7 +661,6 @@
     {
       "id": "automatizacion-aiops",
       "nombre": "Automatización y AIOps",
-      "nombre_en": "Automation and AIOps",
       "descripcion": "Alertamiento, workflows, integraciones ITSM, remediación automática y validación de releases.",
       "senales": [
         "workflows",
@@ -718,7 +706,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Credenciales y permisos en las herramientas externas.",
         "Acciones de remediación sin aprobación."
@@ -732,7 +720,6 @@
     {
       "id": "slo-sre",
       "nombre": "SLO y SRE",
-      "nombre_en": "SLOs and SRE",
       "descripcion": "Programa de SLO: definición de SLI, plantillas, SLO por servicio, alertas por burn rate y validación de releases.",
       "senales": [
         "SLO",
@@ -772,7 +759,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Indicadores sin datos validados.",
         "Objetivos sin dueño de negocio."
@@ -785,7 +772,6 @@
     {
       "id": "seguridad-aplicaciones",
       "nombre": "Seguridad de aplicaciones",
-      "nombre_en": "Application security",
       "descripcion": "Análisis de vulnerabilidades en tiempo de ejecución, protección de aplicaciones y postura de Kubernetes.",
       "senales": [
         "vulnerabilidades",
@@ -825,7 +811,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Licenciamiento de las capacidades de seguridad.",
         "Bloqueo de tráfico legítimo al activar protección."
@@ -839,7 +825,6 @@
     {
       "id": "assessment-optimizacion",
       "nombre": "Assessment y optimización",
-      "nombre_en": "Assessment and optimization",
       "descripcion": "Health check del tenant, consumo DPS, ruido de alertas, accesos y madurez, con informe y hoja de ruta.",
       "senales": [
         "health check",
@@ -877,7 +862,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Acceso de lectura al tenant no disponible a tiempo."
       ],
@@ -890,7 +875,6 @@
     {
       "id": "capacitacion",
       "nombre": "Capacitación y habilitación",
-      "nombre_en": "Training and enablement",
       "descripcion": "Sesiones prácticas por audiencia, guía rápida y office hours.",
       "senales": [
         "capacitación",
@@ -921,7 +905,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {
+      "opciones": {
         "sin_handover": true
       },
       "riesgos_tipicos": [
@@ -936,7 +920,6 @@
     {
       "id": "acompanamiento-recurrente",
       "nombre": "Acompañamiento recurrente",
-      "nombre_en": "Ongoing support",
       "descripcion": "Bolsa mensual de horas con seguimiento quincenal, backlog priorizado e informe mensual.",
       "senales": [
         "bolsa de horas",
@@ -967,7 +950,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {
+      "opciones": {
         "sin_handover": true
       },
       "riesgos_tipicos": [
@@ -983,7 +966,6 @@
     {
       "id": "genai-observabilidad",
       "nombre": "Observabilidad de IA generativa",
-      "nombre_en": "Generative AI observability",
       "descripcion": "Trazas, tokens, costo, latencia y calidad de aplicaciones con LLM, agentes o RAG.",
       "senales": [
         "GenAI",
@@ -1024,7 +1006,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Frameworks sin instrumentación estable.",
         "Datos sensibles en prompts."
@@ -1038,7 +1020,6 @@
     {
       "id": "infraestructura-especializada",
       "nombre": "Infraestructura especializada",
-      "nombre_en": "Specialized infrastructure",
       "descripcion": "Dispositivos de red, mainframe, VMware, SAP u otras tecnologías monitoreadas por extensión.",
       "senales": [
         "SNMP",
@@ -1083,7 +1064,7 @@
         "B.entregables",
         "B.operacion"
       ],
-      "flags": {},
+      "opciones": {},
       "riesgos_tipicos": [
         "Cobertura de las extensiones oficiales.",
         "Credenciales y accesos de terceros."

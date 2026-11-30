@@ -68,4 +68,4 @@ Cuando el usuario corrige horas y da por cerrada la propuesta:
 2. Si la corrección fue sistemática, ajustar las `horas_base` de las actividades involucradas para que `estimate.py`
    reproduzca las horas finales con las cantidades de esa propuesta, y marcarlas `calibrado`. Con un solo dato que no
    permite repartir la baja entre actividades, registrar la nota y no recalibrar.
-3. Actualizar `actualizado` y `version` del JSON y validar con `scripts/check_baseline.py` (incluye `--ref`).
+3. Actualizar `actualizado` y `version` del JSON y validar con `scripts/check_baseline.py` (incluye la reproducción del proyecto de referencia).

@@ -1,14 +1,13 @@
 """Cuestionario de entrevista: lo genera según el tipo de proyecto y lo lee una vez respondido.
 
 Uso:
-  python -I questionnaire.py build <entrada.json> <salida.md> [--eml <salida.eml>]
-  python -I questionnaire.py check <cuestionario.md> [--json <salida.json>]
+  python -I questionnaire.py generar <entrada.json> <salida.md> [--eml <salida.eml>]
+  python -I questionnaire.py revisar <cuestionario.md> [--json <salida.json>]
 
 entrada.json (ver assets/example-questionnaire.json):
 {
-  "cliente": "Gloria", "iniciativa": "Centro de monitoreo",
-  "tipos_proyecto": ["implementacion-greenfield"],   # de project-types.json; vacío = cuestionario general
-  "idioma": "es",                                    # es | en
+  "cliente": "Cliente Ejemplo", "iniciativa": "Migración desde Zabbix",
+  "tipos_proyecto": ["migracion-herramienta"],       # de project-types.json; vacío = cuestionario general
   "nivel": "completo",                               # completo | esencial (solo prioridad 1 y 2)
   "conocido": {"q.stages": "Solo prd"},              # respuestas que ya da el contexto (quedan para confirmar)
   "omitir_conocidas": false,                         # true: no repite lo que ya se sabe
@@ -16,10 +15,10 @@ entrada.json (ver assets/example-questionnaire.json):
   "para": [{"nombre": "Apellido, Nombre", "email": "..."}], "cc": []   # solo para --eml
 }
 
-build: el .md es para el consultor (prioridad, id y actividades que afecta) y se completa en la línea "R:".
-       --eml genera además un borrador para enviar las preguntas al cliente, sin datos internos.
-check: cuenta respuestas, lista pendientes por prioridad, arma las preguntas mínimas (máximo 8) y dice si
-       ya se puede estimar. --json guarda las respuestas como punto de partida de la estimación.
+generar: el .md es para el consultor (prioridad, id y actividades que afecta) y se completa en la línea "R:".
+         --eml genera además un borrador para enviar las preguntas al cliente, sin datos internos.
+revisar: cuenta respuestas, lista pendientes por prioridad, arma las preguntas mínimas (máximo 8) y dice si
+         ya se puede estimar. --json guarda las respuestas como punto de partida de la estimación.
 """
 import datetime
 import html
@@ -31,36 +30,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REF = ROOT / "references"
-PENDIENTE = {"", "-", "?", "pendiente", "tbd", "por definir", "pending"}
-CONFIRMAR = ("(confirmar)", "(to confirm)")
-L = {
-    "es": {"titulo": "Cuestionario de levantamiento", "tipo": "Tipo de servicio", "general": "General",
-           "resumen": "Preguntas: {n} (P1: {p1}, P2: {p2}, P3 o más: {p3}). Respuestas previas del contexto: {k}.",
-           "uso": "Cómo usarlo: anota cada respuesta en la línea \"R:\". P1 y P2 cambian horas; sin las P1 no se "
-                  "estima. Si algo no aplica, escribe \"No aplica\". Lo que vino del contexto está marcado "
-                  "(confirmar).",
-           "formato": "Formato", "afecta": "Afecta", "notas": "Notas de la entrevista",
-           "subject": "{titulo}: Preguntas para la sesión de levantamiento",
-           "intro": "Para preparar la estimación de servicios de {titulo}, comparto las preguntas que revisaremos en "
-                    "la sesión de levantamiento. Si pueden adelantar algunas respuestas, llegaremos con una "
-                    "propuesta más precisa.",
-           "clave": "Las preguntas marcadas con * son las que más influyen en la estimación.",
-           "entendemos": "Lo que entendemos hasta ahora (por favor confirmar)",
-           "minimas": "Para estimar necesito confirmar:"},
-    "en": {"titulo": "Discovery questionnaire", "tipo": "Service type", "general": "General",
-           "resumen": "Questions: {n} (P1: {p1}, P2: {p2}, P3 or lower: {p3}). Answers taken from context: {k}.",
-           "uso": "How to use it: write each answer on the \"R:\" line. P1 and P2 change hours; without the P1 "
-                  "answers there is no estimate. If something does not apply, write \"N/A\". Answers taken from the "
-                  "context are marked (to confirm).",
-           "formato": "Format", "afecta": "Affects", "notas": "Interview notes",
-           "subject": "{titulo}: Questions for the discovery session",
-           "intro": "To prepare the services estimate for {titulo}, please find below the questions we will go "
-                    "through in the discovery session. Answering some of them in advance will help us bring a more "
-                    "accurate proposal.",
-           "clave": "Questions marked with * have the largest impact on the estimate.",
-           "entendemos": "What we understand so far (please confirm)",
-           "minimas": "To estimate, I need to confirm:"},
-}
+PENDIENTE = {"", "-", "?", "pendiente", "por definir"}
+CONFIRMAR = "(confirmar)"
+TITULO = "Cuestionario de levantamiento"
+NOTAS = "Notas de la entrevista"
+USO = ("Cómo usarlo: anota cada respuesta en la línea \"R:\". P1 y P2 cambian horas; sin las P1 no se estima. Si algo "
+       "no aplica, escribe \"No aplica\". Lo que vino del contexto está marcado (confirmar).")
+ASUNTO = "{titulo}: Preguntas para la sesión de levantamiento"
+INTRO = ("Para preparar la estimación de servicios de {titulo}, comparto las preguntas que revisaremos en la sesión de "
+         "levantamiento. Si pueden adelantar algunas respuestas, llegaremos con una propuesta más precisa.")
+CLAVE = "Las preguntas marcadas con * son las que más influyen en la estimación."
+ENTENDEMOS = "Lo que entendemos hasta ahora (por favor confirmar)"
+MINIMAS = "Para estimar necesito confirmar:"
 Q_LINE = re.compile(r"^\*\*([A-Z]{1,2}\d+)\.\s+(.*?)\*\*\s+`P(\d)`\s+`(q\.[a-z_]+)`")
 
 
@@ -89,8 +70,7 @@ def select(cfg, bank, tipos_all):
     incluir, excluir = set(cfg.get("incluir", [])), set(cfg.get("excluir", []))
     conocido = dict(cfg.get("conocido", {}))
     if tipos and "q.tipo_proyecto" not in conocido:
-        clave_nombre = "nombre_en" if cfg.get("idioma", "es") == "en" else "nombre"
-        conocido["q.tipo_proyecto"] = " / ".join(tipos_all[t][clave_nombre] for t in tipos)
+        conocido["q.tipo_proyecto"] = " / ".join(tipos_all[t]["nombre"] for t in tipos)
     ids = {q["id"] for q in bank["preguntas"]}
     for x in list(incluir) + list(excluir) + list(conocido):
         if x not in ids:
@@ -115,8 +95,8 @@ def select(cfg, bank, tipos_all):
     return out, tipos
 
 
-def group(qs, bank, idioma):
-    nombres = {b["id"]: b[idioma] for b in bank["bloques"]}
+def group(qs, bank):
+    nombres = {b["id"]: b["nombre"] for b in bank["bloques"]}
     grupos = []
     for q in qs:
         if not grupos or grupos[-1]["id"] != q["bloque"]:
@@ -129,72 +109,66 @@ def group(qs, bank, idioma):
     return grupos
 
 
-def build(cfg_path, out_md, out_eml=None):
+def generar(cfg_path, out_md, out_eml=None):
     cfg = json.loads(Path(cfg_path).read_text(encoding="utf-8"))
-    idioma = cfg.get("idioma", "es")
-    if idioma not in L:
-        raise SystemExit("idioma no soportado (usar es o en)")
-    tx = L[idioma]
     bank, tipos_all = load("question-bank.json"), {t["id"]: t for t in load("project-types.json")["tipos"]}
     qs, tipos = select(cfg, bank, tipos_all)
-    grupos = group(qs, bank, idioma)
+    grupos = group(qs, bank)
     fmt = bank["formatos"]
     titulo = cfg["cliente"] + (" " + cfg["iniciativa"] if cfg.get("iniciativa") else "")
-    conf = CONFIRMAR[0] if idioma == "es" else CONFIRMAR[1]
-    nombre_tipo = lambda t: tipos_all[t]["nombre"] if idioma == "es" else tipos_all[t]["nombre_en"]
+    p1 = sum(q["p"] == 1 for q in qs)
+    previas = sum(bool(q["conocido"]) for q in qs)
 
     md = ["---", f"cliente: {cfg['cliente']}", f"iniciativa: {cfg.get('iniciativa', '')}",
-          f"tipos_proyecto: {', '.join(tipos)}", f"idioma: {idioma}", f"nivel: {cfg.get('nivel', 'completo')}",
-          f"generado: {datetime.date.today().isoformat()}", "---", "", f"# {tx['titulo']}: {titulo}", "",
-          f"{tx['tipo']}: {' / '.join(nombre_tipo(t) for t in tipos) or tx['general']}", "",
-          tx["resumen"].format(n=len(qs), p1=sum(q["p"] == 1 for q in qs), p2=sum(q["p"] == 2 for q in qs),
-                               p3=sum(q["p"] >= 3 for q in qs), k=sum(bool(q["conocido"]) for q in qs)), "",
-          tx["uso"], ""]
+          f"tipos_proyecto: {', '.join(tipos)}", f"nivel: {cfg.get('nivel', 'completo')}",
+          f"generado: {datetime.date.today().isoformat()}", "---", "", f"# {TITULO}: {titulo}", "",
+          f"Tipo de servicio: {' / '.join(tipos_all[t]['nombre'] for t in tipos) or 'General'}", "",
+          f"Preguntas: {len(qs)} (P1: {p1}, P2: {sum(q['p'] == 2 for q in qs)}, P3 o más: "
+          f"{sum(q['p'] >= 3 for q in qs)}). Respuestas previas del contexto: {previas}.", "", USO, ""]
     for g in grupos:
         md += [f"## {g['letra']}. {g['nombre']}", ""]
         for q in g["qs"]:
-            md.append(f"**{q['codigo']}. {q[idioma]}** `P{q['p']}` `{q['id']}`")
-            md.append(f"_{tx['formato']}: {fmt[q['formato']][0 if idioma == 'es' else 1]}. "
-                      f"{tx['afecta']}: {', '.join(x.replace('*', chr(92) + '*') for x in q['afecta'])}_")
-            md.append(f"R: {q['conocido'] + ' ' + conf if q['conocido'] else ''}".rstrip() + " ")
+            md.append(f"**{q['codigo']}. {q['pregunta']}** `P{q['p']}` `{q['id']}`")
+            md.append(f"_Formato: {fmt[q['formato']]}. "
+                      f"Afecta: {', '.join(x.replace('*', chr(92) + '*') for x in q['afecta'])}_")
+            md.append(f"R: {q['conocido'] + ' ' + CONFIRMAR if q['conocido'] else ''}".rstrip() + " ")
             md.append("")
-    md += [f"## {tx['notas']}", "", "R: ", ""]
+    md += [f"## {NOTAS}", "", "R: ", ""]
     Path(out_md).write_text("\n".join(md), encoding="utf-8")
-    print(f"OK {out_md} | {len(qs)} preguntas en {len(grupos)} bloques | P1: {sum(q['p'] == 1 for q in qs)} | "
-          f"previas del contexto: {sum(bool(q['conocido']) for q in qs)}")
+    print(f"Generado {out_md} | {len(qs)} preguntas en {len(grupos)} bloques | P1: {p1} | "
+          f"previas del contexto: {previas}")
 
     if out_eml:
         m = bpe()
         to = cfg.get("para") or m.DEFAULT_TO
-        g_html, g_text = m.greeting(to, idioma)
-        intro = tx["intro"].format(titulo=titulo)
-        secs_html, t = [], [g_text, "", intro, "", tx["clave"], ""]
+        g_html, g_text = m.greeting(to)
+        intro = INTRO.format(titulo=titulo)
+        secs_html, t = [], [g_text, "", intro, "", CLAVE, ""]
         conocidas = [q for q in qs if q["conocido"]]
         n = 0
         if conocidas:
             n += 1
             lis = "".join('<li style="%s;margin:0 0 2px">%s <b>%s</b></li>'
-                          % (m.FONT, html.escape(q[idioma]), html.escape(q["conocido"])) for q in conocidas)
-            secs_html.append(m.section_html(tx["entendemos"],
-                                            '<ul style="margin:3px 0 0 18px;padding-left:14px">%s</ul>' % lis))
-            t += [f"  {n}.  {tx['entendemos']}", ""] + [f"     *   {q[idioma]} {q['conocido']}" for q in conocidas] + [""]
+                          % (m.FONT, html.escape(q["pregunta"]), html.escape(q["conocido"])) for q in conocidas)
+            secs_html.append(m.section_html(ENTENDEMOS, '<ul style="margin:3px 0 0 18px;padding-left:14px">%s</ul>'
+                                            % lis))
+            t += [f"  {n}.  {ENTENDEMOS}", ""] + [f"     *   {q['pregunta']} {q['conocido']}" for q in conocidas] + [""]
         for g in grupos:
-            items = [q[idioma] + (" *" if q["p"] == 1 else "") for q in g["qs"] if not q["conocido"]]
+            items = [q["pregunta"] + (" *" if q["p"] == 1 else "") for q in g["qs"] if not q["conocido"]]
             if not items:
                 continue
             n += 1
             secs_html.append(m.section_html(g["nombre"], m.ul_html(items)))
             t += [f"  {n}.  {g['nombre']}", ""] + ["     *   " + x for x in items] + [""]
-        t.append("Regards,")
+        t.append(m.CIERRE)
         body = (f'<p style="margin:0;line-height:1.25">{g_html}</p>\n'
                 f'<p style="margin:0 0 8px;line-height:1.25">{html.escape(intro)}</p>\n'
-                f'<p style="margin:0 0 8px;line-height:1.25"><i>{html.escape(tx["clave"])}</i></p>\n'
+                f'<p style="margin:0 0 8px;line-height:1.25"><i>{html.escape(CLAVE)}</i></p>\n'
                 f'<ol start="1" style="margin:9px 0 5px 22px;padding-left:18px">\n' + "\n".join(secs_html) +
-                '\n</ol>\n<p style="margin:8px 0 0;line-height:1.25">Regards,</p>')
-        msg = m.make_message(to, cfg.get("cc"), tx["subject"].format(titulo=titulo), "\n".join(t) + "\n",
-                             m.html_page(body, idioma))
+                f'\n</ol>\n<p style="margin:8px 0 0;line-height:1.25">{html.escape(m.CIERRE)}</p>')
+        msg = m.make_message(to, cfg.get("cc"), ASUNTO.format(titulo=titulo), "\n".join(t) + "\n", m.html_page(body))
         Path(out_eml).write_bytes(msg.as_bytes())
-        print(f"OK {out_eml} | Asunto: {msg['Subject']} | Para: {msg['To']}")
+        print(f"Generado {out_eml} | Asunto: {msg['Subject']} | Para: {msg['To']}")
 
 
 def parse(path):
@@ -219,7 +193,7 @@ def parse(path):
             if actual:
                 actual["en_r"] = False
             actual = None
-            en_notas = any(ln[3:].strip().lower().endswith(x) for x in ("notas de la entrevista", "interview notes"))
+            en_notas = ln[3:].strip().lower().endswith(NOTAS.lower())
             continue
         if en_notas:
             notas.append(ln[2:].strip() if ln.startswith("R:") else ln)
@@ -237,20 +211,18 @@ def parse(path):
     return meta, preguntas, "\n".join(x for x in notas if x.strip()).strip()
 
 
-def check(path, out_json=None):
+def revisar(path, out_json=None):
     meta, preguntas, notas = parse(path)
     if not preguntas:
         raise SystemExit("No se encontraron preguntas con el formato del cuestionario.")
     bank = {q["id"]: q for q in load("question-bank.json")["preguntas"]}
-    idioma = meta.get("idioma", "es")
-    tx = L.get(idioma, L["es"])
     respondidas, pendientes, por_confirmar = {}, [], []
     for q in preguntas:
         r = q["respuesta"]
         if r.lower().strip(" .") in PENDIENTE:
             pendientes.append(q)
             continue
-        conf = any(c in r.lower() for c in CONFIRMAR)
+        conf = CONFIRMAR in r.lower()
         respondidas[q["id"]] = {"codigo": q["codigo"], "pregunta": q["pregunta"], "prioridad": q["prioridad"],
                                 "respuesta": r, "por_confirmar": conf}
         if conf:
@@ -276,19 +248,19 @@ def check(path, out_json=None):
               "las P2 pendientes van como supuestos.")
     else:
         print("Decisión: FALTAN DATOS QUE CAMBIAN HORAS. Responder solo con las preguntas mínimas:")
-        print(tx["minimas"])
+        print(MINIMAS)
         for i, q in enumerate(minimas, 1):
             print(f"{i}. {q['pregunta']}")
     if out_json:
         Path(out_json).write_text(json.dumps({
             "cliente": meta.get("cliente", ""), "iniciativa": meta.get("iniciativa", ""),
             "tipos_proyecto": [t.strip() for t in meta.get("tipos_proyecto", "").split(",") if t.strip()],
-            "idioma": idioma, "listo_para_estimar": listo, "respuestas": respondidas,
+            "listo_para_estimar": listo, "respuestas": respondidas,
             "pendientes": [{"id": q["id"], "codigo": q["codigo"], "prioridad": q["prioridad"],
                             "pregunta": q["pregunta"]} for q in pendientes],
             "preguntas_minimas": [q["pregunta"] for q in minimas], "notas": notas,
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"OK {out_json}")
+        print(f"Guardado {out_json}")
 
 
 def main():
@@ -296,10 +268,10 @@ def main():
     a = sys.argv[1:]
     opt = lambda f: a[a.index(f) + 1] if f in a and a.index(f) + 1 < len(a) else None
     pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
-    if len(pos) >= 3 and pos[0] == "build":
-        build(pos[1], pos[2], opt("--eml"))
-    elif len(pos) >= 2 and pos[0] == "check":
-        check(pos[1], opt("--json"))
+    if len(pos) >= 3 and pos[0] == "generar":
+        generar(pos[1], pos[2], opt("--eml"))
+    elif len(pos) >= 2 and pos[0] == "revisar":
+        revisar(pos[1], opt("--json"))
     else:
         print(__doc__)
         sys.exit(2)
