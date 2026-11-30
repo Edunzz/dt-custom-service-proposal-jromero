@@ -1,0 +1,1689 @@
+{
+  "version": "1.1",
+  "actualizado": "2026-11-04",
+  "descripcion": "Línea base de estimación de Dynatrace Services: fases > tipos de actividad > actividades puntuales, con labels, stages, factores de ajuste, preguntas mínimas y proyectos de referencia. Las horas son solo de Dynatrace Services.",
+  "unidad": "h",
+  "reglas": {
+    "esfuerzo_cliente": "No suma. Se lista en la nota bajo la tabla de fases (instalaciones, stacks cloud, IdP, tagging, credenciales, ventanas de cambio).",
+    "redondeo_fase": "Sumar las actividades de la fase y redondear a entero. Preferir números redondos o pares (8, 10, 12, 20, 54).",
+    "handover": {
+      "porcentaje": 7,
+      "base": "suma de todas las demás fases",
+      "redondeo": "hacia abajo a entero",
+      "minimo_h": 2,
+      "mostrar_porcentaje_en_correo": false,
+      "ajuste_manual": "El usuario puede fijar otra cifra para cerrar en un total redondo; se respeta sin recalcular."
+    },
+    "extension_custom": "0 h de Dynatrace Services: fuera de alcance, derivar a partner y registrar riesgo por falta de soporte oficial de marca.",
+    "proyecto_en_curso": "Omitir la fase de entendimiento y la fase de handover; cada entregable incluye su verificación y traspaso. Estimar solo la aplicación de cambios ya definidos (ver actividad PC.1).",
+    "cantidades_explicitas": "Cada entregable lleva su cantidad (2 SLO base, 4 SLO aplicados, 6 dashboards, plantillas máx. 2) y el tope se repite en 'No incluido'.",
+    "pert": "Usar PERT = (O + 4M + P) / 6 solo cuando una actividad no tenga base en este catálogo; registrar el resultado como actividad nueva con calibracion 'inicial'."
+  },
+  "labels": {
+    "tipo_actividad": {
+      "taller": "Sesión con el cliente para levantar o validar información.",
+      "diseno": "Definición de arquitectura, nomenclatura o modelo; se documenta.",
+      "configuracion": "Cambio aplicado por Dynatrace Services en el tenant.",
+      "acompanamiento": "El cliente ejecuta; Dynatrace guía, valida y diagnostica.",
+      "construccion": "Creación de un artefacto en Dynatrace (dashboard, SLO, notebook, workflow).",
+      "automatizacion": "Código o plantillas reutilizables (Terraform, Monaco, dtctl).",
+      "documentacion": "Documento entregable (PDF) o guía.",
+      "validacion": "Pruebas, verificación de datos o revisión con usuarios.",
+      "transferencia": "Sesiones de handover o capacitación práctica.",
+      "coordinacion": "Planificación y seguimiento de una bolsa de acompañamiento."
+    },
+    "dominio": {
+      "plataforma": "Tenant, ActiveGate, Grail, buckets.",
+      "acceso-iam": "Account Management, SAML, SCIM, grupos, políticas, boundaries.",
+      "datos-openpipeline": "Enriquecimiento, security context, cost allocation, enmascarado, procesamiento.",
+      "infra-hosts": "OneAgent en hosts físicos, VM o EC2.",
+      "cloud-aws": "Conexión AWS, servicios gestionados, CloudWatch.",
+      "cloud-azure": "Conexión Azure.",
+      "cloud-gcp": "Conexión GCP.",
+      "kubernetes": "Dynatrace Operator, clústeres, workloads.",
+      "serverless": "Lambda, Fargate, funciones.",
+      "apm-servicios": "Servicios, .NET, Java, Node.js, naming rules.",
+      "base-de-datos": "SQL Server, Oracle, HANA y otras vía extensión.",
+      "sap": "SAP ABAP, HANA, BTP.",
+      "extensiones": "Extensiones oficiales del Hub.",
+      "escritorios-virtuales": "WorkSpaces, VDI, RPA.",
+      "logs": "Ingesta y procesamiento de logs.",
+      "rum": "Real User Monitoring web o móvil.",
+      "sinteticos": "Monitores sintéticos y private locations.",
+      "negocio-bizevents": "Business events y KPIs de negocio.",
+      "slo": "Service-Level Objectives.",
+      "dashboards": "Dashboards.",
+      "notebooks-rca": "Notebooks y análisis de causa raíz.",
+      "alertamiento": "Anomaly detectors, alertas, problemas.",
+      "workflows": "Automatización con Workflows.",
+      "iac": "Infraestructura y configuración como código.",
+      "ia-asistida": "dtctl, skills Dynatrace for AI, MCP.",
+      "seguridad": "Vulnerabilidades, Application Protection.",
+      "costos-dps": "Consumo DPS y cost allocation.",
+      "migracion": "Migración de Classic a la plataforma actual."
+    },
+    "consideracion": {
+      "replicable-por-stage": "Se repite por cada stage adicional (dev/qa/prd); aplica el factor de stages.",
+      "depende-de-terceros": "Requiere a otro equipo (IdP, red, SAP Basis, DBA, proveedor).",
+      "requiere-datos-validados": "Solo vale la base si los datos ya llegan y están validados.",
+      "legacy-sensible": "Sensible a versiones cerca o fuera de soporte.",
+      "bolsa-acompanamiento": "Horas acotadas; si el cliente se retrasa, no se extienden.",
+      "incluye-revision": "Incluye una ronda de revisión con el cliente.",
+      "por-cantidad": "Las horas se multiplican por la cantidad indicada en 'unidad'.",
+      "fuera-de-alcance": "Se lista para declararlo en 'No incluido'; 0 h."
+    },
+    "calibracion": {
+      "calibrado": "Valor validado por el usuario en una propuesta real (ver proyectos_referencia).",
+      "metodo-previo": "Ratio del método de estimación anterior de la skill; vigente hasta recalibrar.",
+      "inicial": "Valor de partida sin validar; avisar al usuario cuando pese en el total."
+    },
+    "entregable": {
+      "documento-pdf": "Documento PDF.",
+      "configuracion-tenant": "Configuración aplicada en el tenant.",
+      "artefacto-codigo": "Código o plantillas.",
+      "slo": "SLO.",
+      "dashboard": "Dashboard.",
+      "notebook": "Notebook.",
+      "workflow": "Workflow.",
+      "sesion": "Sesión de trabajo o transferencia."
+    }
+  },
+  "stages_ambiente": {
+    "descripcion": "Ambientes del cliente que reciben el trabajo. La base del catálogo asume un solo stage (prd).",
+    "valores": [
+      "dev",
+      "qa",
+      "prd"
+    ],
+    "stage_adicional": {
+      "aplica_a_consideracion": "replicable-por-stage",
+      "factor_con_automatizacion": 0.25,
+      "factor_sin_automatizacion": 0.5,
+      "calibracion": "inicial"
+    },
+    "tenant_adicional": {
+      "descripcion": "Un tenant por stage en lugar de segmentar uno solo.",
+      "factor": 0.6,
+      "aplica_a_fases": [
+        "F2"
+      ],
+      "calibracion": "inicial"
+    }
+  },
+  "factores_ajuste": [
+    {
+      "id": "FA.legacy",
+      "label": "legacy-sensible",
+      "condicion": "SO, runtime o base de datos cerca o fuera de soporte (p. ej., Windows Server 2012, .NET 4.5–4.6.1, SQL Server sin soporte extendido).",
+      "factor": 1.25,
+      "aplica_a_fases": [
+        "F3"
+      ],
+      "calibracion": "inicial"
+    },
+    {
+      "id": "FA.terceros",
+      "label": "depende-de-terceros",
+      "condicion": "IdP, red, SAP Basis, DBA o proveedor externo en la ruta crítica.",
+      "factor": 1.2,
+      "aplica_a_fases": [
+        "F2",
+        "F3",
+        "F8"
+      ],
+      "calibracion": "inicial"
+    },
+    {
+      "id": "FA.datos",
+      "label": "requiere-datos-validados",
+      "condicion": "Los datos aún no llegan o no están validados.",
+      "factor": 1.5,
+      "aplica_a_fases": [
+        "F5",
+        "F6"
+      ],
+      "calibracion": "inicial"
+    },
+    {
+      "id": "FA.multiempresa",
+      "label": "datos-openpipeline",
+      "condicion": "Segmentación por empresa, aplicación y stage (security context, segmentos, políticas por boundary).",
+      "ajuste_h": 2,
+      "aplica_a_fases": [
+        "F1"
+      ],
+      "calibracion": "inicial"
+    },
+    {
+      "id": "FA.ventanas",
+      "label": "bolsa-acompanamiento",
+      "condicion": "Cambios sujetos a ventanas formales por stage.",
+      "factor": 1.15,
+      "aplica_a_fases": [
+        "F3"
+      ],
+      "calibracion": "inicial"
+    },
+    {
+      "id": "FA.cero",
+      "label": "requiere-datos-validados",
+      "condicion": "Dashboards o SLO desde cero, sin plantillas ni datos validados.",
+      "factor": 2.0,
+      "aplica_a_fases": [
+        "F5",
+        "F6"
+      ],
+      "calibracion": "metodo-previo"
+    }
+  ],
+  "fases": [
+    {
+      "id": "F1",
+      "orden": 1,
+      "nombre": "Entendimiento, contextualización y diseño de arquitectura",
+      "obligatoria": true,
+      "omitir_si": "proyecto en curso",
+      "entregable_fase": "Lineamientos técnicos y arquitectura de implementación (PDF)",
+      "tipos_actividad": [
+        {
+          "tipo": "taller",
+          "actividades": [
+            {
+              "id": "F1.1",
+              "nombre": "Sesión de contextualización por frente (p. ej., AWS core, legacy core, SAP, accesos y organización)",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "frente",
+              "horas_base": 0.75,
+              "cantidad_ref": 4,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.componentes",
+                "q.apps"
+              ]
+            },
+            {
+              "id": "F1.2",
+              "nombre": "Revisión de versiones frente a la matriz de soporte y fin de soporte",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "legacy-sensible"
+              ],
+              "unidad": "proyecto",
+              "horas_base": 0.5,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.versiones"
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "diseno",
+          "actividades": [
+            {
+              "id": "F1.3",
+              "nombre": "Nomenclatura de enriquecimiento: primary fields y tags, security context, host group, cost allocation y segmentos",
+              "dominio": [
+                "datos-openpipeline",
+                "costos-dps"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 1.5,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.organizacion"
+              ]
+            },
+            {
+              "id": "F1.4",
+              "nombre": "Arquitectura de ActiveGates por propósito (routing, extensiones, private location) con capacidad y cantidad",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 1,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.componentes"
+              ]
+            },
+            {
+              "id": "F1.5",
+              "nombre": "Modelo de accesos por grupos, políticas y boundaries para empresa, aplicación y stage",
+              "dominio": [
+                "acceso-iam"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 1,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.organizacion",
+                "q.tenant"
+              ]
+            },
+            {
+              "id": "F1.7",
+              "nombre": "Inventario de checks y reglas del monitoreo actual y matriz de paridad hacia Dynatrace",
+              "dominio": [
+                "migracion"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 6.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "notas": "PERT agregado en la propuesta Cencosud migración Checkmk (2026-11-04)."
+            },
+            {
+              "id": "F1.8",
+              "nombre": "Diseño de perfiles de OTel Collector (agente y gateway por sitio) y criterio OneAgent vs OTel por rol de host",
+              "dominio": [
+                "infra-hosts"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 3.3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "notas": "PERT agregado en la propuesta Cencosud migración Checkmk (2026-11-04)."
+            },
+            {
+              "id": "F1.9",
+              "nombre": "Análisis de capacidad y resizing de ActiveGates existentes para la carga de extensiones (SNMP, vCenter, BD) y sitios",
+              "dominio": [
+                "plataforma",
+                "extensiones"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 4.0,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "notas": "PERT agregado en la propuesta Cencosud migración Checkmk (2026-11-04)."
+            }
+          ]
+        },
+        {
+          "tipo": "documentacion",
+          "actividades": [
+            {
+              "id": "F1.6",
+              "nombre": "Documento de lineamientos técnicos y arquitectura (PDF) con una ronda de revisión",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "incluye-revision"
+              ],
+              "unidad": "documento",
+              "horas_base": 1,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "entregable": "documento-pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "orden": 2,
+      "nombre": "Configuración inicial del tenant",
+      "obligatoria": false,
+      "entregable_fase": "Tenant con configuración inicial (acceso, captura y datos)",
+      "tipos_actividad": [
+        {
+          "tipo": "acompanamiento",
+          "actividades": [
+            {
+              "id": "F2.1",
+              "nombre": "Acompañamiento en la instalación de ActiveGates",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "replicable-por-stage",
+                "depende-de-terceros"
+              ],
+              "unidad": "ActiveGate",
+              "horas_base": 0.5,
+              "cantidad_ref": 3,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.componentes"
+              ]
+            },
+            {
+              "id": "F2.2",
+              "nombre": "Conexión de cuenta u organización cloud (AWS Cloud Platform Monitoring)",
+              "dominio": [
+                "cloud-aws"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "cuenta cloud",
+              "horas_base": 1,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.cloud"
+              ]
+            },
+            {
+              "id": "F2.3",
+              "nombre": "Conexión de suscripción Azure o proyecto GCP",
+              "dominio": [
+                "cloud-azure",
+                "cloud-gcp"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "suscripción o proyecto",
+              "horas_base": 1.5,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.cloud"
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "configuracion",
+          "actividades": [
+            {
+              "id": "F2.4",
+              "nombre": "Account Management: SSO SAML y federación de grupos",
+              "dominio": [
+                "acceso-iam"
+              ],
+              "consideraciones": [
+                "depende-de-terceros"
+              ],
+              "unidad": "IdP",
+              "horas_base": 1.5,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.idp"
+              ]
+            },
+            {
+              "id": "F2.5",
+              "nombre": "Aprovisionamiento SCIM",
+              "dominio": [
+                "acceso-iam"
+              ],
+              "consideraciones": [
+                "depende-de-terceros"
+              ],
+              "unidad": "IdP",
+              "horas_base": 2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.idp"
+              ]
+            },
+            {
+              "id": "F2.6",
+              "nombre": "Grupos, políticas y boundaries según el modelo aprobado (hasta 10 grupos)",
+              "dominio": [
+                "acceso-iam"
+              ],
+              "consideraciones": [],
+              "unidad": "bloque de 10 grupos",
+              "horas_base": 1.5,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.organizacion"
+              ]
+            },
+            {
+              "id": "F2.7",
+              "nombre": "Segmentos",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 0.5,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F2.8",
+              "nombre": "Reglas de nomenclatura de servicios (classic)",
+              "dominio": [
+                "apm-servicios"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 0.5,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F2.9",
+              "nombre": "Reglas generales de OpenPipeline para enriquecimiento, security context y cost allocation",
+              "dominio": [
+                "datos-openpipeline",
+                "costos-dps"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 1,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F2.10",
+              "nombre": "Buckets y retención en Grail",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "bucket",
+              "horas_base": 0.5,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            }
+          ]
+        },
+        {
+          "tipo": "validacion",
+          "actividades": [
+            {
+              "id": "F2.11",
+              "nombre": "Validación de accesos con usuarios de prueba",
+              "dominio": [
+                "acceso-iam"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 0.5,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "orden": 3,
+      "nombre": "Acompañamiento en la implementación de aplicaciones",
+      "obligatoria": false,
+      "entregable_fase": "Procedimiento de implementación por tipo de aplicación (PDF), entregado al cierre de la fase",
+      "notas": "Bolsa de acompañamiento: el cliente ejecuta. Calibración Gloria: 2 aplicaciones = 54 h (AWS core: EC2, Lambda, WorkSpaces; legacy core: Windows Server 2012, .NET, SQL Server; SAP ABAP compartido).",
+      "tipos_actividad": [
+        {
+          "tipo": "coordinacion",
+          "actividades": [
+            {
+              "id": "F3.1",
+              "nombre": "Plan de despliegue de la aplicación",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "bolsa-acompanamiento"
+              ],
+              "unidad": "aplicación",
+              "horas_base": 1,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.apps"
+              ]
+            },
+            {
+              "id": "F3.2",
+              "nombre": "Coordinación y seguimiento del acompañamiento",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "bolsa-acompanamiento"
+              ],
+              "unidad": "aplicación",
+              "horas_base": 3,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado"
+            }
+          ]
+        },
+        {
+          "tipo": "acompanamiento",
+          "actividades": [
+            {
+              "id": "F3.3",
+              "nombre": "OneAgent en hosts de la aplicación (EC2, VM u on-premise, hasta ~10 hosts)",
+              "dominio": [
+                "infra-hosts"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "replicable-por-stage"
+              ],
+              "unidad": "aplicación",
+              "horas_base": 4,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.componentes"
+              ]
+            },
+            {
+              "id": "F3.4",
+              "nombre": "Diagnóstico de instalación de OneAgent en SO legacy",
+              "dominio": [
+                "infra-hosts"
+              ],
+              "consideraciones": [
+                "legacy-sensible"
+              ],
+              "unidad": "aplicación legacy",
+              "horas_base": 6,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.versiones"
+              ]
+            },
+            {
+              "id": "F3.5",
+              "nombre": "Instrumentación de funciones Lambda con la capa de Dynatrace (hasta ~20 funciones)",
+              "dominio": [
+                "serverless",
+                "cloud-aws"
+              ],
+              "consideraciones": [
+                "replicable-por-stage"
+              ],
+              "unidad": "aplicación",
+              "horas_base": 4,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.componentes"
+              ]
+            },
+            {
+              "id": "F3.6",
+              "nombre": "OneAgent en escritorios virtuales o WorkSpaces (RPA)",
+              "dominio": [
+                "escritorios-virtuales"
+              ],
+              "consideraciones": [],
+              "unidad": "aplicación",
+              "horas_base": 3,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.componentes"
+              ]
+            },
+            {
+              "id": "F3.7",
+              "nombre": "Validación de aplicaciones .NET, Java o Node.js instrumentadas",
+              "dominio": [
+                "apm-servicios"
+              ],
+              "consideraciones": [
+                "legacy-sensible"
+              ],
+              "unidad": "aplicación",
+              "horas_base": 3,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F3.8",
+              "nombre": "Extensión oficial de base de datos (p. ej., Microsoft SQL Server)",
+              "dominio": [
+                "base-de-datos",
+                "extensiones"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros",
+                "legacy-sensible"
+              ],
+              "unidad": "extensión",
+              "horas_base": 4,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.versiones"
+              ]
+            },
+            {
+              "id": "F3.9",
+              "nombre": "Extensión oficial SAP GUI and ABAP Platform",
+              "dominio": [
+                "sap",
+                "extensiones"
+              ],
+              "consideraciones": [
+                "depende-de-terceros"
+              ],
+              "unidad": "landscape SAP",
+              "horas_base": 6,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.componentes"
+              ]
+            },
+            {
+              "id": "F3.10",
+              "nombre": "Otra extensión oficial del Hub",
+              "dominio": [
+                "extensiones"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "extensión",
+              "horas_base": 4,
+              "cantidad_ref": 0,
+              "calibracion": "metodo-previo"
+            },
+            {
+              "id": "F3.11",
+              "nombre": "Extensión custom",
+              "dominio": [
+                "extensiones"
+              ],
+              "consideraciones": [
+                "fuera-de-alcance"
+              ],
+              "unidad": "extensión",
+              "horas_base": 0,
+              "cantidad_ref": 0,
+              "calibracion": "metodo-previo",
+              "notas": "Derivar a partner y registrar riesgo."
+            },
+            {
+              "id": "F3.12",
+              "nombre": "Kubernetes con Dynatrace Operator",
+              "dominio": [
+                "kubernetes"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "replicable-por-stage"
+              ],
+              "unidad": "clúster",
+              "horas_base": 6,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.componentes"
+              ]
+            },
+            {
+              "id": "F3.13",
+              "nombre": "ECS o Fargate",
+              "dominio": [
+                "serverless",
+                "cloud-aws"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "replicable-por-stage"
+              ],
+              "unidad": "servicio o cluster",
+              "horas_base": 4,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            },
+            {
+              "id": "F3.14",
+              "nombre": "Ingesta de logs (OneAgent o forwarding cloud) con reglas básicas",
+              "dominio": [
+                "logs",
+                "datos-openpipeline"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "fuente de logs",
+              "horas_base": 3,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "notas": "Claro (2026-10-27): con 5 fuentes más F3.20 la fase bajó de 35 a 20 h; candidata a recalibrar a la baja con un segundo proyecto."
+            },
+            {
+              "id": "F3.15",
+              "nombre": "RUM web",
+              "dominio": [
+                "rum"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "aplicación web",
+              "horas_base": 4,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            },
+            {
+              "id": "F3.16",
+              "nombre": "RUM móvil",
+              "dominio": [
+                "rum"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "app por plataforma",
+              "horas_base": 8,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            },
+            {
+              "id": "F3.17",
+              "nombre": "Monitor sintético HTTP",
+              "dominio": [
+                "sinteticos"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "monitor",
+              "horas_base": 0.5,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            },
+            {
+              "id": "F3.18",
+              "nombre": "Monitor sintético browser (clickpath)",
+              "dominio": [
+                "sinteticos"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "monitor",
+              "horas_base": 2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            },
+            {
+              "id": "F3.19",
+              "nombre": "Ingesta OpenTelemetry",
+              "dominio": [
+                "apm-servicios",
+                "datos-openpipeline"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "servicio o fuente",
+              "horas_base": 4,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            },
+            {
+              "id": "F3.20",
+              "nombre": "Levantamiento y preparación de datos de negocio (bizevents y OpenPipeline)",
+              "dominio": [
+                "negocio-bizevents",
+                "datos-openpipeline"
+              ],
+              "consideraciones": [
+                "depende-de-terceros"
+              ],
+              "unidad": "caso de negocio",
+              "horas_base": 12,
+              "cantidad_ref": 0,
+              "calibracion": "metodo-previo",
+              "notas": "Claro (2026-10-27): junto con F3.14 se estimó alto; la fase quedó en 20 h."
+            },
+            {
+              "id": "F3.23",
+              "nombre": "Piloto de despliegue con doble corrida y validación de paridad (hasta 50 hosts)",
+              "dominio": [
+                "infra-hosts",
+                "migracion"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "piloto",
+              "horas_base": 5.5,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "notas": "PERT agregado en la propuesta Cencosud migración Checkmk (2026-11-04)."
+            },
+            {
+              "id": "F3.24",
+              "nombre": "Acompañamiento y validación por oleada de despliegue masivo (el cliente ejecuta, 250 a 500 hosts)",
+              "dominio": [
+                "infra-hosts",
+                "migracion"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "bolsa-acompanamiento"
+              ],
+              "unidad": "oleada",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "notas": "PERT agregado en la propuesta Cencosud migración Checkmk (2026-11-04)."
+            },
+            {
+              "id": "F3.25",
+              "nombre": "Acompañamiento en el redireccionamiento de un script existente a la API de ingesta de métricas",
+              "dominio": [
+                "extensiones"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "script",
+              "horas_base": 2.2,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "notas": "PERT agregado en la propuesta Cencosud migración Checkmk (2026-11-04)."
+            }
+          ]
+        },
+        {
+          "tipo": "validacion",
+          "actividades": [
+            {
+              "id": "F3.21",
+              "nombre": "Validación de enriquecimiento y servicios detectados",
+              "dominio": [
+                "datos-openpipeline",
+                "apm-servicios"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "aplicación",
+              "horas_base": 2,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado"
+            }
+          ]
+        },
+        {
+          "tipo": "documentacion",
+          "actividades": [
+            {
+              "id": "F3.22",
+              "nombre": "Procedimiento de implementación por tipo de aplicación (PDF)",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "incluye-revision"
+              ],
+              "unidad": "procedimiento",
+              "horas_base": 4,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado",
+              "entregable": "documento-pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "orden": 4,
+      "nombre": "Templates y estrategia de automatización",
+      "obligatoria": false,
+      "entregable_fase": "Artefactos de automatización",
+      "tipos_actividad": [
+        {
+          "tipo": "automatizacion",
+          "actividades": [
+            {
+              "id": "F4.1",
+              "nombre": "IaC (Terraform o Monaco) para desplegar OneAgent con la nomenclatura aprobada",
+              "dominio": [
+                "iac",
+                "infra-hosts"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 8,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.iac"
+              ]
+            },
+            {
+              "id": "F4.2",
+              "nombre": "IaC para serverless o configuraciones de Dynatrace",
+              "dominio": [
+                "iac",
+                "serverless"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 4,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.iac"
+              ]
+            },
+            {
+              "id": "F4.3",
+              "nombre": "Plantilla con instrucciones dtctl para configuraciones, SLO y dashboards",
+              "dominio": [
+                "iac",
+                "ia-asistida"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "plantilla",
+              "horas_base": 3,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F4.4",
+              "nombre": "Integración de artefactos en un pipeline CI/CD del cliente",
+              "dominio": [
+                "iac"
+              ],
+              "consideraciones": [
+                "depende-de-terceros"
+              ],
+              "unidad": "pipeline",
+              "horas_base": 6,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.iac"
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "validacion",
+          "actividades": [
+            {
+              "id": "F4.5",
+              "nombre": "Pruebas de los artefactos en un ambiente no productivo",
+              "dominio": [
+                "iac"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 2,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "orden": 5,
+      "nombre": "SLO",
+      "obligatoria": false,
+      "entregable_fase": "SLO base como plantilla y SLO aplicados",
+      "tipos_actividad": [
+        {
+          "tipo": "taller",
+          "actividades": [
+            {
+              "id": "F5.1",
+              "nombre": "Definición de SLI y SLO con el cliente",
+              "dominio": [
+                "slo"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 2,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.entregables"
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "construccion",
+          "actividades": [
+            {
+              "id": "F5.2",
+              "nombre": "Plantilla de SLO parametrizable por aplicación y empresa (disponibilidad, performance)",
+              "dominio": [
+                "slo"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "plantilla SLO",
+              "horas_base": 2,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F5.3",
+              "nombre": "Aplicación de la plantilla a una aplicación",
+              "dominio": [
+                "slo"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "SLO aplicado",
+              "horas_base": 1,
+              "cantidad_ref": 4,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F5.4",
+              "nombre": "Alerta por burn rate de un SLO",
+              "dominio": [
+                "slo",
+                "alertamiento"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "SLO",
+              "horas_base": 1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "notas": "Claro (2026-10-27): 6 SLO con 6 alertas quedaron en 12 h (estimado 18 h); el usuario las considera parte de la construcción del SLO."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "orden": 6,
+      "nombre": "Dashboards",
+      "obligatoria": false,
+      "entregable_fase": "Dashboards",
+      "notas": "Base calibrada para dashboards técnicos desde plantillas y datos validados. Desde cero o con datos no validados aplicar FA.cero o FA.datos.",
+      "tipos_actividad": [
+        {
+          "tipo": "construccion",
+          "actividades": [
+            {
+              "id": "F6.1",
+              "nombre": "Dashboard centro de monitoreo (SLO y KPI, con variables por aplicación o empresa)",
+              "dominio": [
+                "dashboards",
+                "slo"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "dashboard",
+              "horas_base": 2.5,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F6.2",
+              "nombre": "Dashboard técnico (problemas, recursos, sintéticos, métricas de extensiones)",
+              "dominio": [
+                "dashboards"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "dashboard",
+              "horas_base": 1.5,
+              "cantidad_ref": 4,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F6.3",
+              "nombre": "Dashboard de negocio",
+              "dominio": [
+                "dashboards",
+                "negocio-bizevents"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "dashboard",
+              "horas_base": 12,
+              "cantidad_ref": 0,
+              "calibracion": "metodo-previo",
+              "datos_requeridos": [
+                "q.negocio"
+              ]
+            },
+            {
+              "id": "F6.4",
+              "nombre": "Migración de dashboard Classic a la plataforma actual",
+              "dominio": [
+                "dashboards",
+                "migracion"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "dashboard",
+              "horas_base": 1,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            }
+          ]
+        },
+        {
+          "tipo": "validacion",
+          "actividades": [
+            {
+              "id": "F6.5",
+              "nombre": "Revisión con usuarios clave",
+              "dominio": [
+                "dashboards"
+              ],
+              "consideraciones": [
+                "incluye-revision"
+              ],
+              "unidad": "proyecto",
+              "horas_base": 1,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "orden": 7,
+      "nombre": "RCA",
+      "obligatoria": false,
+      "entregable_fase": "Notebooks de análisis de problemas y guía de análisis asistido",
+      "tipos_actividad": [
+        {
+          "tipo": "construccion",
+          "actividades": [
+            {
+              "id": "F7.1",
+              "nombre": "Notebook de análisis de problemas por tipo de aplicación",
+              "dominio": [
+                "notebooks-rca"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "notebook",
+              "horas_base": 4,
+              "cantidad_ref": 2,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F7.2",
+              "nombre": "RCA de un incidente real entregado como notebook",
+              "dominio": [
+                "notebooks-rca"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "incidente",
+              "horas_base": 8,
+              "cantidad_ref": 0,
+              "calibracion": "inicial"
+            },
+            {
+              "id": "F7.4",
+              "nombre": "Vista de Business Flow de un journey (pasos, correlación y KPIs) sobre business events ya disponibles",
+              "dominio": [
+                "negocio-bizevents"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "flujo",
+              "horas_base": 4,
+              "cantidad_ref": 0,
+              "calibracion": "inicial",
+              "datos_requeridos": [
+                "q.negocio"
+              ],
+              "notas": "PERT (2 + 4×4 + 6) / 6 = 4 h. Agregada en la propuesta Claro aprovisionamiento fijo (2026-10-27)."
+            }
+          ]
+        },
+        {
+          "tipo": "transferencia",
+          "actividades": [
+            {
+              "id": "F7.3",
+              "nombre": "Sesión práctica de dtctl con skills de Dynatrace for AI (incluye preparación)",
+              "dominio": [
+                "ia-asistida"
+              ],
+              "consideraciones": [],
+              "unidad": "sesión",
+              "horas_base": 4,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.ia"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "orden": 8,
+      "nombre": "Workflows",
+      "obligatoria": false,
+      "entregable_fase": "Workflows y alertas",
+      "tipos_actividad": [
+        {
+          "tipo": "construccion",
+          "actividades": [
+            {
+              "id": "F8.1",
+              "nombre": "Workflow simple de notificación por correo (≤ 5 tareas, sin integraciones)",
+              "dominio": [
+                "workflows",
+                "alertamiento"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "workflow",
+              "horas_base": 3,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado",
+              "datos_requeridos": [
+                "q.notificacion"
+              ]
+            },
+            {
+              "id": "F8.2",
+              "nombre": "Workflow de reporte programado con forecast o analizador de Davis",
+              "dominio": [
+                "workflows"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "requiere-datos-validados"
+              ],
+              "unidad": "workflow",
+              "horas_base": 4,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F8.3",
+              "nombre": "Workflow con integraciones (ITSM, webhook, autenticación) o más de 5 tareas",
+              "dominio": [
+                "workflows"
+              ],
+              "consideraciones": [
+                "por-cantidad",
+                "depende-de-terceros"
+              ],
+              "unidad": "workflow",
+              "horas_base": 12,
+              "cantidad_ref": 0,
+              "calibracion": "metodo-previo",
+              "datos_requeridos": [
+                "q.notificacion"
+              ]
+            },
+            {
+              "id": "F8.4",
+              "nombre": "Alerta con datos existentes",
+              "dominio": [
+                "alertamiento"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "alerta",
+              "horas_base": 2,
+              "cantidad_ref": 0,
+              "calibracion": "metodo-previo"
+            },
+            {
+              "id": "F8.5",
+              "nombre": "Alerta con procesamiento (multiplicar por complejidad: media ×2, alta ×4, muy compleja ×5)",
+              "dominio": [
+                "alertamiento",
+                "datos-openpipeline"
+              ],
+              "consideraciones": [
+                "por-cantidad"
+              ],
+              "unidad": "alerta",
+              "horas_base": 2,
+              "cantidad_ref": 0,
+              "calibracion": "metodo-previo"
+            }
+          ]
+        },
+        {
+          "tipo": "validacion",
+          "actividades": [
+            {
+              "id": "F8.6",
+              "nombre": "Pruebas de disparo y entrega",
+              "dominio": [
+                "workflows"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": 1,
+              "cantidad_ref": 1,
+              "calibracion": "calibrado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "orden": 99,
+      "nombre": "Documentación y handover",
+      "obligatoria": true,
+      "omitir_si": "proyecto en curso",
+      "regla_horas": "reglas.handover",
+      "entregable_fase": "Handover: sesiones de transferencia, índice de entregables y acta de cierre",
+      "tipos_actividad": [
+        {
+          "tipo": "transferencia",
+          "actividades": [
+            {
+              "id": "F9.1",
+              "nombre": "Consolidación de entregables y artefactos",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": null,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F9.2",
+              "nombre": "Sesiones de transferencia al equipo del cliente",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": null,
+              "calibracion": "calibrado"
+            },
+            {
+              "id": "F9.3",
+              "nombre": "Índice de entregables y acta de cierre",
+              "dominio": [
+                "plataforma"
+              ],
+              "consideraciones": [],
+              "unidad": "proyecto",
+              "horas_base": null,
+              "calibracion": "calibrado"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actividades_proyecto_en_curso": [
+    {
+      "id": "PC.1",
+      "nombre": "Aplicar en el tenant un cambio o hallazgo ya definido, con verificación y traspaso",
+      "dominio": [
+        "plataforma"
+      ],
+      "consideraciones": [
+        "por-cantidad"
+      ],
+      "unidad": "tarea",
+      "horas_base": 6.5,
+      "calibracion": "calibrado",
+      "referencia": "sunat-2026-10"
+    }
+  ],
+  "preguntas_minimas": {
+    "regla": "Preguntar solo lo que falta y cambia horas. Máximo 8, una línea cada una, sin explicación. Orden: prioridad 1 primero.",
+    "catalogo": [
+      {
+        "id": "q.apps",
+        "prioridad": 1,
+        "pregunta": "¿Cuántas aplicaciones se implementan en este servicio y de qué tipo?",
+        "afecta": [
+          "F1.1",
+          "F3.*"
+        ]
+      },
+      {
+        "id": "q.componentes",
+        "prioridad": 1,
+        "pregunta": "Por aplicación, ¿qué componentes y cuántos (hosts, funciones, clústeres, bases de datos, SAP)?",
+        "afecta": [
+          "F1.4",
+          "F2.1",
+          "F3.*"
+        ]
+      },
+      {
+        "id": "q.stages",
+        "prioridad": 1,
+        "pregunta": "¿Qué stages entran en el alcance (dev, qa, prd)?",
+        "afecta": [
+          "stages_ambiente"
+        ]
+      },
+      {
+        "id": "q.entregables",
+        "prioridad": 1,
+        "pregunta": "¿Cuántos dashboards, SLO, notebooks y workflows esperan?",
+        "afecta": [
+          "F5.*",
+          "F6.*",
+          "F7.*",
+          "F8.*"
+        ]
+      },
+      {
+        "id": "q.tenant",
+        "prioridad": 2,
+        "pregunta": "¿Un solo tenant para todos los stages o uno por stage?",
+        "afecta": [
+          "stages_ambiente.tenant_adicional",
+          "F1.5"
+        ]
+      },
+      {
+        "id": "q.versiones",
+        "prioridad": 2,
+        "pregunta": "¿Qué versiones de SO, runtime y base de datos tienen los componentes legacy?",
+        "afecta": [
+          "F1.2",
+          "F3.4",
+          "F3.8",
+          "FA.legacy"
+        ]
+      },
+      {
+        "id": "q.cloud",
+        "prioridad": 2,
+        "pregunta": "¿Cuántas cuentas o suscripciones cloud se conectan?",
+        "afecta": [
+          "F2.2",
+          "F2.3"
+        ]
+      },
+      {
+        "id": "q.idp",
+        "prioridad": 2,
+        "pregunta": "¿Qué IdP se usa para SAML y se requiere SCIM?",
+        "afecta": [
+          "F2.4",
+          "F2.5"
+        ]
+      },
+      {
+        "id": "q.organizacion",
+        "prioridad": 3,
+        "pregunta": "¿Cómo se segmenta el acceso (empresas, aplicaciones, equipos)?",
+        "afecta": [
+          "F1.3",
+          "F1.5",
+          "F2.6",
+          "FA.multiempresa"
+        ]
+      },
+      {
+        "id": "q.notificacion",
+        "prioridad": 3,
+        "pregunta": "¿Las notificaciones van solo por correo o también a ITSM o chat?",
+        "afecta": [
+          "F8.1",
+          "F8.3"
+        ]
+      },
+      {
+        "id": "q.iac",
+        "prioridad": 3,
+        "pregunta": "¿Usan Terraform o Monaco y se integra a un pipeline CI/CD?",
+        "afecta": [
+          "F4.1",
+          "F4.2",
+          "F4.4"
+        ]
+      },
+      {
+        "id": "q.negocio",
+        "prioridad": 3,
+        "pregunta": "¿Qué KPIs de negocio y fuentes de datos alimentan los dashboards de negocio?",
+        "afecta": [
+          "F3.20",
+          "F6.3"
+        ]
+      },
+      {
+        "id": "q.ia",
+        "prioridad": 4,
+        "pregunta": "¿La política del cliente permite usar asistentes de IA con datos de observabilidad?",
+        "afecta": [
+          "F7.3"
+        ]
+      }
+    ]
+  },
+  "proyectos_referencia": [
+    {
+      "id": "gloria-2026-10",
+      "cliente": "Gloria (Centro)",
+      "tipo": "greenfield multiaplicación, multiempresa, un solo stage (prd)",
+      "fecha": "2026-10-19",
+      "fases_h": {
+        "F1": 8,
+        "F2": 8,
+        "F3": 54,
+        "F4": 20,
+        "F5": 10,
+        "F6": 12,
+        "F7": 12,
+        "F8": 8,
+        "F9": 8
+      },
+      "total_h": 140,
+      "notas": "El usuario bajó una primera estimación PERT de 223,5 h a 140 h. Handover: floor(7 % × 132) = 9 h, fijado en 8 h para cerrar en 140."
+    },
+    {
+      "id": "sunat-2026-10",
+      "cliente": "SUNAT",
+      "tipo": "proyecto en curso: solo aplicación de cambios ya definidos",
+      "fecha": "2026-10-14",
+      "fases_h": {
+        "PC": 33.5
+      },
+      "total_h": 33.5,
+      "notas": "5 tareas de aplicación. El usuario consideró 96 h 'muy alto'; 33,5 h fue el recálculo aceptado."
+    },
+    {
+      "id": "claro-aprov-fijo-2026-10",
+      "cliente": "Claro (aprovisionamiento de servicios fijos)",
+      "tipo": "tenant existente, un solo stage (prd), 1 flujo end-to-end con business events desde logs; aplicaciones en C no instrumentables, menos de 10 hosts",
+      "fecha": "2026-10-27",
+      "fases_h": {
+        "F1": 2,
+        "F3": 20,
+        "F5": 12,
+        "F6": 4,
+        "F7": 8,
+        "F9": 4
+      },
+      "total_h": 50,
+      "notas": "Estimación inicial 75 h (F1 6, F3 35, F5 18, F6 4, F7 8, F9 4). El usuario bajó F1 a 2, F3 (fuentes de datos y business events) a 20 y F5 (6 SLO + 6 alertas) a 12, y fijó el handover en 4 h. F7 incluye 1 vista de Business Flow (F7.4) y 1 notebook. Sin recalibrar horas_base: con un solo dato no se puede repartir la baja entre F3.14, F3.20 y F5.4."
+    },
+    {
+      "id": "cencosud-checkmk-2026-11",
+      "cliente": "Cencosud (migración de monitoreo de infraestructura desde Checkmk)",
+      "tipo": "migración asistida de infraestructura: 4.000 hosts (200 OneAgent F&D + 3.800 OTel Collector), 200 BD, vCenter ~420 objetos, 1.500 equipos SNMP, OSPFv3 por script, logs en 400 hosts; tenant y ActiveGate existentes, sin SSO ni configuración inicial",
+      "fecha": "2026-11-04",
+      "fases_h": {
+        "F1": 22,
+        "F3": 92,
+        "F6": 12,
+        "F8": 24,
+        "F9": 10
+      },
+      "total_h": 160,
+      "notas": "El estimador dio 157 h (F1 21, F3 88, F6 13, F8 25, F9 10). El usuario pidió redondear a 160 h: F1 sube a 22 h (revisión más profunda de paridad) y F3 a 92 h (margen para hosts no soportados). Sin recalibrar: valores PERT iniciales en F1.7-F1.9 y F3.23-F3.25."
+    }
+  ]
+}

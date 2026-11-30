@@ -1,0 +1,224 @@
+{
+  "_nota": "Ejemplo de referencia: propuesta Gloria Centro enviada el 2026-10-19. Reproduce el formato, las partes y la redacción esperadas. Los destinatarios son marcadores.",
+  "cliente": "Gloria Centro",
+  "para": [
+    {"nombre": "Apellido, Nombre", "email": "nombre.apellido@dynatrace.com"},
+    {"nombre": "Apellido2, Nombre2", "email": "nombre2.apellido2@dynatrace.com"}
+  ],
+  "intro": "Comparto la propuesta de servicios técnicos Dynatrace para Gloria.",
+  "cierre": "Regards,",
+  "handover_fijado_por_usuario": true,
+
+  "resumen": "Gloria requiere estandarizar la observabilidad de sus aplicaciones AWS core (EC2, Lambda, RPA en WorkSpaces, SAP) y legacy core (Windows Server 2012, .NET, SQL Server, SAP) con un centro de monitoreo multiempresa, multiaplicación y multistage.",
+
+  "alcance": "140 h de Dynatrace Services para diseñar la arquitectura, configurar el tenant, acompañar dos aplicaciones piloto (AWS core y legacy core) y entregar artefactos de automatización para acelerar la implementación, 2 SLO, 6 dashboards, 2 notebooks RCA de ejemplo, 2 workflows, documentación y handover.",
+
+  "prerrequisitos": [
+    "Tenant Dynatrace SaaS con DPS y un administrador del cliente con acceso a [Account Management](https://docs.dynatrace.com/docs/manage/account-management).",
+    "Equipo del cliente disponible para ejecutar instalaciones (OneAgent, ActiveGate, stacks AWS) y ventanas de cambio por stage (prd).",
+    "Inventario de servidores legacy con versión de SO, .NET Framework y SQL Server por aplicación, contrastado con la [matriz de soporte tecnológico](https://docs.dynatrace.com/docs/ingest-from/technology-support) y los [anuncios de fin de soporte](https://docs.dynatrace.com/docs/whats-new/technology/end-of-support-news).",
+    "Servidores para ActiveGate en un SO soportado, para routing, extensiones y private location (según los [requisitos de private locations](https://docs.dynatrace.com/docs/observe/digital-experience/synthetic-monitoring/private-synthetic-locations/system-and-hardware-requirements-for-private-synthetic)).",
+    "Permisos en AWS para desplegar la [conexión de AWS Cloud Platform Monitoring](https://docs.dynatrace.com/docs/ingest-from/amazon-web-services/aws-onboarding) en us-east-1 y una nomenclatura mínima de tags acordada.",
+    "IdP compatible con SAML 2.0, dominio verificable por DNS y responsable del IdP para la [federación SAML](https://docs.dynatrace.com/docs/manage/access-control/user-management-and-sso/manage-users-and-groups-with-saml).",
+    "SAP: NetWeaver ABAP 7.31+, usuario RFC con las autorizaciones y conector SAP JCo indicados en la [extensión SAP GUI and ABAP Platform](https://docs.dynatrace.com/docs/observe/infrastructure-observability/extensions/sap-gui-and-abap-platform).",
+    "SQL Server en una versión cubierta por la [extensión Microsoft SQL Server](https://docs.dynatrace.com/docs/observe/infrastructure-observability/databases/extensions/microsoft-sql-server-2) y usuario de monitoreo con permisos de lectura de estado.",
+    "Funciones Lambda en runtimes soportados según [Monitor AWS Lambda](https://docs.dynatrace.com/docs/ingest-from/amazon-web-services/integrate-into-aws/aws-lambda-integration).",
+    "Destinatarios de correo definidos por aplicación; el envío de correo desde workflows no está disponible en tenants trial ([acción Email](https://docs.dynatrace.com/docs/analyze-explore-automate/workflows/actions/email))."
+  ],
+
+  "fases": [
+    {
+      "nombre": ["1. Entendimiento, contextualización", "y diseño de arquitectura"],
+      "actividades": "Sesiones de contextualización por frente (AWS core, legacy core, SAP, accesos y organización) y revisión de versiones frente a la matriz de soporte. Diseño de la nomenclatura de enriquecimiento (security context, host group, cost allocation, segmentos), arquitectura de ActiveGates por propósito (routing, extensiones, private location sintética) con capacidad y cantidad, y diseño del modelo de accesos por grupos y políticas para empresa, aplicación y stage. Solo contempla una ronda de revisión del documento.",
+      "horas": 8
+    },
+    {
+      "nombre": "2. Configuración inicial del tenant",
+      "actividades": "Acompañamiento en la instalación de ActiveGates y en la conexión de las cuentas AWS (us-east-1). Configuración de Account Management: SSO SAML, federación de grupos, grupos, políticas y boundaries. Segmentos, reglas de nomenclatura de servicios (classic) y reglas generales de OpenPipeline para enriquecimiento, security context y cost allocation. Validación con usuarios de prueba.",
+      "horas": 8
+    },
+    {
+      "nombre": ["3. Acompañamiento en la implementación", "de 2 aplicaciones"],
+      "actividades": [
+        "Acompañamiento al equipo del cliente.",
+        "AWS core: OneAgent en EC2 (cliente/servidor), capa Lambda y RPA en WorkSpaces.",
+        "Legacy core: OneAgent en Windows Server con diagnóstico de los problemas de instalación del agente, aplicaciones .NET y extensión oficial de SQL Server.",
+        "Extensión oficial SAP ABAP para ambas aplicaciones.",
+        "Validación de enriquecimiento y servicios detectados.",
+        "Cierra con la documentación de los dos procedimientos de implementación."
+      ],
+      "horas": 54
+    },
+    {
+      "nombre": "4. Templates y estrategia de automatización",
+      "actividades": "Artefactos de infraestructura como código (Terraform o Monaco) para desplegar OneAgent o configuraciones en EC2 y Lambda con la nomenclatura aprobada, y plantillas (máx. 2) con instrucciones dtctl para crear configuraciones, SLO y dashboards por aplicación. Pruebas en un ambiente no productivo.",
+      "horas": 20
+    },
+    {
+      "nombre": "5. SLO",
+      "actividades": "Definición con el cliente y construcción de 2 SLO base (disponibilidad y performance) como plantilla general parametrizable por aplicación y empresa, aplicada a las dos aplicaciones piloto. En total 4 SLO a implementar.",
+      "horas": 10
+    },
+    {
+      "nombre": "6. Dashboards",
+      "actividades": [
+        "Construcción de 6 dashboards:",
+        "+ centro de monitoreo por aplicación y por empresa (SLO y KPI)",
+        "+ análisis de problemas",
+        "+ uso de recursos on-premise",
+        "+ disponibilidad sintética de SUNAT desde private location",
+        "+ métricas SAP de extensiones",
+        "",
+        "Incluye la revisión con usuarios clave."
+      ],
+      "horas": 12
+    },
+    {
+      "nombre": "7. RCA",
+      "actividades": "2 notebooks de análisis de problemas (1 de AWS core y 1 de legacy core) y sesión práctica de uso de dtctl con las skills de Dynatrace for AI para acelerar el análisis.",
+      "horas": 12
+    },
+    {
+      "nombre": "8. Workflows",
+      "actividades": [
+        "1 workflow de alertamiento general con notificación por correo según aplicación.",
+        "1 workflow de reporte diario con forecast de capacidad de recursos on-premise.",
+        "",
+        "Incluye pruebas de disparo y entrega."
+      ],
+      "horas": 8
+    },
+    {
+      "nombre": "9. Documentación y handover",
+      "actividades": "Consolidación de entregables y artefactos, sesiones de transferencia al equipo del centro de monitoreo de Gloria.",
+      "horas": 8
+    }
+  ],
+
+  "nota_fases": "Las horas son esfuerzo de Dynatrace Services. No incluyen el esfuerzo del cliente: ejecución de instalaciones, despliegue de stacks AWS, configuración del IdP, tagging de recursos AWS (en paralelo), gestión de credenciales SAP y SQL Server, y ventanas de cambio.",
+
+  "entregables": [
+    {
+      "entregable": "Lineamientos técnicos y arquitectura de implementación (PDF)",
+      "detalle": "Nomenclatura de enriquecimiento ([primary fields y tags](https://docs.dynatrace.com/docs/manage/tags/primary-tags), security context, host group, [cost allocation](https://docs.dynatrace.com/docs/manage/dynatrace-platform-subscription/manage-costs/cost-allocation), [segmentos](https://docs.dynatrace.com/docs/manage/segments/concepts/segments-concepts-queries)); arquitectura de [ActiveGates](https://docs.dynatrace.com/docs/ingest-from/dynatrace-activegate/capabilities) con capacidades y cantidad; modelo de accesos por grupos y [políticas](https://docs.dynatrace.com/docs/manage/identity-access-management/permission-management/manage-user-permissions-policies).",
+      "valor": "Base común y gobernada para incorporar todas las empresas y aplicaciones con control de acceso y de costos."
+    },
+    {
+      "entregable": "Tenant con configuración inicial",
+      "detalle": "Acceso: SSO SAML, federación de grupos, grupos, políticas y boundaries según el modelo aprobado. Captura: ActiveGates instalados con acompañamiento y cuentas AWS conectadas. Datos: segmentos, reglas de nomenclatura de servicios (classic) y reglas generales de [OpenPipeline](https://docs.dynatrace.com/docs/platform/openpipeline/concepts/processing).",
+      "valor": "Tenant listo para recibir aplicaciones con acceso seguro y datos ordenados desde el inicio."
+    },
+    {
+      "entregable": "Procedimiento de implementación AWS core (PDF)",
+      "detalle": "Secuencia validada en la aplicación piloto para EC2, Lambda, WorkSpaces (RPA) y SAP vía extensión, con criterios de verificación. Se entrega al cierre de la fase 3.",
+      "valor": "Permite al cliente replicar la implementación en otras aplicaciones AWS."
+    },
+    {
+      "entregable": "Procedimiento de implementación legacy core (PDF)",
+      "detalle": "Secuencia validada para Windows Server, .NET, SQL Server y SAP, incluidas las restricciones de versión y la solución a los problemas de instalación. Se entrega al cierre de la fase 3.",
+      "valor": "Reduce el riesgo al extender el monitoreo a servidores legacy."
+    },
+    {
+      "entregable": "Artefactos de automatización",
+      "detalle": [
+        "Código Terraform o Monaco para el despliegue de OneAgent o configuración de Dynatrace para AWS ([EC2](https://docs.dynatrace.com/docs/ingest-from/amazon-web-services/integrate-into-aws/aws-ec2/deploy-oneagent-using-aws-systems-manager-distributor) y Lambda) y plantillas con instrucciones [dtctl](https://github.com/dynatrace-oss/dtctl) para configuraciones y dashboards.",
+        "",
+        "Referencia: [Configuration as Code](https://docs.dynatrace.com/docs/deliver/configuration-as-code)."
+      ],
+      "valor": "Acelera el onboarding de nuevas aplicaciones con un resultado consistente."
+    },
+    {
+      "entregable": "4 SLO",
+      "detalle": "Disponibilidad y performance como plantilla general por aplicación y empresa en [Service-Level Objectives](https://docs.dynatrace.com/docs/deliver/service-level-objectives). Total 4 SLO.",
+      "valor": "Medición objetiva y comparable del nivel de servicio."
+    },
+    {
+      "entregable": "6 dashboards",
+      "detalle": [
+        "centro de monitoreo por aplicación",
+        "centro de monitoreo por empresa",
+        "análisis de problemas",
+        "uso de recursos on-premise",
+        "disponibilidad sintética SUNAT (private location)",
+        "métricas SAP de extensiones"
+      ],
+      "valor": "Visión operativa y ejecutiva única para el centro de monitoreo."
+    },
+    {
+      "entregable": "2 notebooks RCA y guía de análisis asistido",
+      "detalle": "Notebook de ejemplo por tipo de aplicación y guía de uso de dtctl con las skills de [Dynatrace for AI](https://github.com/Dynatrace/dynatrace-for-ai).",
+      "valor": "Reduce el tiempo de diagnóstico de problemas."
+    },
+    {
+      "entregable": "2 workflows",
+      "detalle": "Alertamiento general por correo ([acción Email](https://docs.dynatrace.com/docs/analyze-explore-automate/workflows/actions/email)) y reporte diario con forecast de recursos on-premise ([Davis for Workflows](https://docs.dynatrace.com/docs/platform/davis-ai/davis-ai-integrations/davis-for-workflows)).",
+      "valor": "Notificación oportuna y anticipación de problemas de capacidad."
+    },
+    {
+      "entregable": "Handover",
+      "detalle": "Sesiones de transferencia, índice de entregables y acta de cierre.",
+      "valor": "Autonomía del equipo del cliente para operar y extender la solución."
+    }
+  ],
+
+  "riesgos": [
+    {
+      "riesgo": "Windows Server 2012 sin R2 sin soporte de OneAgent tras el fin de ESU (13/10/2026); 2012 R2 soportado hasta 30/04/2027 con OneAgent 1.359 como última versión y sin soporte entre 1.287 y 1.305 ([fin de soporte](https://docs.dynatrace.com/docs/whats-new/technology/end-of-support-news)).",
+      "impacto": "Instalaciones fallidas o fuera de soporte; ventana corta de cobertura.",
+      "mitigacion": ["Clasificar servidores en la fase 1, fijar una versión de OneAgent compatible y documentar excepciones; la migración del SO corresponde al cliente.", "Monitoreo por extensión."]
+    },
+    {
+      "riesgo": "SQL Server en versión fuera del soporte extendido de Microsoft ([extensión SQL Server](https://docs.dynatrace.com/docs/observe/infrastructure-observability/databases/extensions/microsoft-sql-server-2)).",
+      "impacto": "Métricas de base de datos parciales o sin soporte oficial.",
+      "mitigacion": "Confirmar versiones al inicio; si no aplica, limitar a disponibilidad e infraestructura y recomendar actualización."
+    },
+    {
+      "riesgo": ".NET Framework 4.5 a 4.6.1 con fin de soporte en Dynatrace (31/07/2026, OneAgent 1.343).",
+      "impacto": "Visibilidad de código limitada en aplicaciones legacy.",
+      "mitigacion": "Validar el runtime instalado y recomendar 4.6.2 o superior."
+    },
+    {
+      "riesgo": "La extensión oficial SAP cubre tareas, jobs, instancias y RFC; una vista específica de work processes podría no estar incluida ([extensión SAP](https://docs.dynatrace.com/docs/observe/infrastructure-observability/extensions/sap-gui-and-abap-platform)).",
+      "impacto": "Dashboard SAP sin todos los indicadores esperados.",
+      "mitigacion": "Validar en la fase 1 los indicadores requeridos; lo que exija una extensión custom se deriva a partner (sin soporte oficial de marca)."
+    },
+    {
+      "riesgo": "Tagging y enriquecimiento AWS en curso en paralelo.",
+      "impacto": "SLO, dashboards y accesos por aplicación incompletos.",
+      "mitigacion": "Definir en la fase 1 los tags mínimos obligatorios y validarlos antes de las fases 5 y 6."
+    },
+    {
+      "riesgo": "Dependencia del equipo del IdP y de la verificación DNS para SAML.",
+      "impacto": "Retraso en el acceso federado.",
+      "mitigacion": "Coordinar desde la fase 1 y mantener una cuenta administradora no federada de respaldo."
+    },
+    {
+      "riesgo": "Acompañamiento de la fase 3 sujeto a la disponibilidad del cliente y a ventanas de cambio.",
+      "impacto": "Consumo de la bolsa antes de completar ambas aplicaciones.",
+      "mitigacion": "Plan con fechas por stage, priorización de producción y seguimiento semanal del consumo."
+    },
+    {
+      "riesgo": "[dtctl](https://github.com/dynatrace-oss/dtctl) y [Dynatrace for AI](https://github.com/Dynatrace/dynatrace-for-ai) son proyectos open source (Apache-2.0); el uso de IA depende de la política del cliente.",
+      "impacto": "Restricciones de uso o de soporte en el cliente.",
+      "mitigacion": "Documentar alternativas oficiales (Terraform/Monaco y API) y validar la política de IA en la fase 1."
+    }
+  ],
+
+  "no_incluido": [
+    "Instalación directa de OneAgent y ActiveGate por Dynatrace Services; el cliente ejecuta con acompañamiento.",
+    "Implementación en aplicaciones adicionales a las dos piloto; se habilitan con los procedimientos y artefactos entregados.",
+    "SAP BTP e Integration Suite (track 2, homologación prevista para 2027).",
+    "Extensiones custom; se derivan a partner.",
+    "Migración o actualización de SO, SQL Server, .NET o SAP.",
+    "Tagging de recursos AWS y configuración del IdP del lado del cliente.",
+    "Integración de los artefactos en pipelines CI/CD del cliente.",
+    "Integraciones de notificación distintas al correo.",
+    "Más de 4 SLO, 6 dashboards, 2 notebooks y 2 workflows.",
+    "Soporte operativo, ajuste continuo de alertas y licenciamiento de herramientas de IA."
+  ],
+
+  "supuestos": [
+    "Un único tenant SaaS con los stages dev/qa/prd separados mediante enriquecimiento y segmentos; un tenant por stage requiere recalcular la fase 2. De momento el alcance está acotado a PRD únicamente.",
+    "Servicio remoto con esfuerzo acotado: lineamientos, SLO, dashboards y workflows parten de plantillas y de datos ya validados, con una ronda de revisión por entregable; iteraciones adicionales se acuerdan aparte."
+  ]
+}
